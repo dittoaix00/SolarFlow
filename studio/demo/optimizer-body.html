@@ -1,0 +1,19 @@
+<aside>
+<div class="row"><h1 id="title">SolarFlow</h1><em></em><button id="reset">คืนค่าตั้งต้น</button></div>
+<p id="info" class="muted"></p>
+<div id="controls" class="pair"></div>
+<div class="row"><button id="bounds">ขอบเขตค้นหา</button><button id="find" class="main">Find Optimal Layout</button><button id="stop" hidden>ยกเลิก</button></div>
+<progress hidden></progress><p role="status" id="status"></p>
+<div id="pick" hidden><label>เลือกตามเป้าหมาย<select id="goal"></select></label><p id="why"></p></div>
+<div id="resultPanel">
+<small>กำลังติดตั้ง DC</small><b id="capacity"></b><p id="count"></p><div id="values"></div>
+<div class="row"><button id="analysis">กราฟและความเสี่ยง</button><button id="print">พิมพ์ผัง / PDF</button></div><hr>
+<h3>ฐานเดิม · หันใต้ 10° · 2 × 10</h3><div id="variants"></div>
+<h3>ไฟสุทธิปีแรก <small> / MWh รายเดือน</small></h3><div id="chart"></div>
+<div id="facts"></div>
+</div><p class="muted">Preliminary Estimate · จำลองเพื่อคัดกรองเท่านั้น<br>ยังขาดผลสำรวจ สัญญาขายไฟ และใบเสนอราคาจริง</p>
+</aside></main>
+<dialog id="settings"><div class="row sticky"><h2>ตั้งค่าการศึกษา</h2><em></em><button id="dismiss">ปิด</button><button class="main" id="apply">ใช้ค่า</button></div>
+<div id="settingsBody"></div></dialog>
+<dialog id="summary"><div class="row sticky"><h2>เปรียบเทียบผัง</h2><em></em><button id="close">ปิด</button></div>
+<div id="compareBody"></div><div id="plots"></div><div id="risk"></div></dialog>

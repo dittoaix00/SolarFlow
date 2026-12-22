@@ -1,0 +1,15 @@
+**/.venv/
+**/__pycache__/
+**/node_modules/
+**/data/
+.env*
+*.db
+*.sqlite*
+*.log
+*.zip
+*.kmz
+*.kml
+*.geojson
+*.csv
+*.pem
+*.key

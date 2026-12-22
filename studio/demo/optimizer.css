@@ -1,0 +1,20 @@
+
+a{color:#126553}button:disabled{opacity:.5;cursor:wait}aside{padding:18px 22px;border-left:1px solid #d9e2dc}h1{font-size:21px}
+select,input:not([type=checkbox]){display:block;width:100%;min-width:0;font:inherit;font-size:14px;color:#183830;background:white;border:1px solid #cadad3;border-radius:8px;padding:7px}
+select{cursor:pointer}nav select{width:auto}input[type=range]{height:20px;padding:0;accent-color:#146957}input[type=checkbox]{accent-color:#146957}
+label{display:block;font-weight:550;color:#445d54;font-size:12px}label input,label select{margin-top:3px}
+.pair,.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 12px;margin:12px 0}
+.fields{grid-template-columns:repeat(auto-fit,minmax(175px,1fr))}
+aside button,nav button{padding:8px 10px;font-size:13px}#find,#stop{flex:1}#reset{font-size:12px;padding:5px 8px}
+#status{margin:8px 0;color:#27624e;font-size:13px}#status.bad,.bad{color:#a43b16}progress{width:100%;accent-color:#156454}
+#pick,details{padding:12px;margin:12px 0;background:#eaf2ed;border-radius:11px}#why{font-size:13px;margin-top:6px}
+details{background:#f1f5f2}summary{font-weight:700;cursor:pointer}#values{gap:9px;margin:11px 0}#values b{font-size:18px}
+#capacity{font-size:34px}#facts p,dialog p{margin:9px 0}#facts{font-size:13px}
+dialog{padding:0 20px 20px;width:min(1100px,96vw);max-height:90dvh}dialog .sticky{position:sticky;top:0;background:#fff;z-index:4;padding:14px 0;border-bottom:1px solid #d9e2dc}
+#settings{width:min(860px,96vw)}#settings .row:not(.sticky){flex-wrap:wrap}#settings .row label{font-size:14px}#settings input[type=file]{font-size:12px}
+.scroll{overflow:auto;max-height:53vh}th{position:sticky;top:0;background:#f3f7f4}td,th{padding:7px}#tip{z-index:5}
+@media(max-width:1050px){#context{display:none}}
+@media(max-width:850px){aside{padding:15px}#map{height:clamp(465px,66dvh,670px)}nav button{font-size:12px;padding:7px}nav select{font-size:12px;padding:5px}.badge{max-width:85px}dialog{padding:0 10px 12px}dialog h2{font-size:16px}.fields{grid-template-columns:1fr 1fr}header svg{width:24px}header{gap:4px}#title{font-size:19px}}
+@media(max-width:380px){header svg{display:none}.badge{font-size:10px}aside button{padding:7px;font-size:12px}}
+@media print{#controls,aside .row:not(:first-child),#reset,#pick,#status,#facts,#variants,header a{display:none}aside{overflow:visible}#values{gap:5px}}
+

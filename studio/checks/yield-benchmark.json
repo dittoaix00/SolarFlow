@@ -1,0 +1,2036 @@
+{
+  "reference": "PVWatts V8",
+  "pysam": "8.0.0",
+  "sha256": "fa3106364f90bfecf2faa6f714657df5d67d327eaa8f92e3c97235a2f588d233",
+  "weather": {
+    "source": "PVGIS TMY",
+    "lat": 14.0,
+    "lon": 101.0,
+    "siteLat": 14,
+    "siteLon": 101,
+    "tz": 7.0,
+    "radiationDb": "PVGIS-ERA5",
+    "useHorizon": false,
+    "windHeightM": 2.0,
+    "windExponent": 0.14285714285714285,
+    "distanceM": 0.0,
+    "notes": [
+      "พิกัดในไฟล์ห่างจากจุดอ้างอิงแปลง 0.0 ม.",
+      "ประมาณเชิงเส้นที่กึ่งชั่วโมง UTC+7 วนปลายปีกลับต้นปี เวลาเหลื่อมรังสี +0.5 ชม.",
+      "อุณหภูมิและลมยึดเวลาที่ระบุ สมมติแผงสูง 2 ม. ปรับลมจาก 10 ม. ด้วยเลขชี้กำลัง 1/7",
+      "ข้อมูลปีอุตุนิยมวิทยาตัวแทน ไม่ใช่ค่าตรวจวัดที่แปลง"
+    ],
+    "irradianceOffsetH": 0.5,
+    "sourceYears": [
+      2008,
+      2007,
+      2006,
+      2017,
+      2019,
+      2017,
+      2011,
+      2007,
+      2022,
+      2005,
+      2005,
+      2020
+    ]
+  },
+  "site": {
+    "lat": 14,
+    "lon": 101,
+    "tz": 7,
+    "price": 2.5,
+    "discount": 7,
+    "wp": 600,
+    "ratio": 1.25,
+    "tilt": 10,
+    "azimuth": 180,
+    "rows": 2,
+    "cols": 10,
+    "soiling": 3,
+    "gap": 1.2
+  },
+  "results": [
+    {
+      "mode": "Fixed",
+      "pitch": 6,
+      "tilt": 10,
+      "kw": 3276.0,
+      "gcr": 0.7999999999999999,
+      "solarflowMWh": 5155.314,
+      "pvwattsMWh": 5018.99,
+      "biasPct": 2.716,
+      "hourlyRmseKw": 30.569,
+      "months": [
+        {
+          "solarflowMWh": 501.76,
+          "pvwattsMWh": 497.846,
+          "biasPct": 0.786,
+          "hourlyRmseKw": 29.078
+        },
+        {
+          "solarflowMWh": 461.992,
+          "pvwattsMWh": 455.772,
+          "biasPct": 1.365,
+          "hourlyRmseKw": 29.693
+        },
+        {
+          "solarflowMWh": 502.608,
+          "pvwattsMWh": 492.649,
+          "biasPct": 2.022,
+          "hourlyRmseKw": 25.954
+        },
+        {
+          "solarflowMWh": 468.674,
+          "pvwattsMWh": 454.828,
+          "biasPct": 3.044,
+          "hourlyRmseKw": 30.616
+        },
+        {
+          "solarflowMWh": 437.536,
+          "pvwattsMWh": 417.97,
+          "biasPct": 4.681,
+          "hourlyRmseKw": 38.33
+        },
+        {
+          "solarflowMWh": 393.36,
+          "pvwattsMWh": 373.124,
+          "biasPct": 5.423,
+          "hourlyRmseKw": 40.39
+        },
+        {
+          "solarflowMWh": 378.548,
+          "pvwattsMWh": 358.365,
+          "biasPct": 5.632,
+          "hourlyRmseKw": 40.024
+        },
+        {
+          "solarflowMWh": 378.817,
+          "pvwattsMWh": 361.77,
+          "biasPct": 4.712,
+          "hourlyRmseKw": 34.868
+        },
+        {
+          "solarflowMWh": 355.12,
+          "pvwattsMWh": 342.584,
+          "biasPct": 3.659,
+          "hourlyRmseKw": 27.556
+        },
+        {
+          "solarflowMWh": 407.314,
+          "pvwattsMWh": 399.59,
+          "biasPct": 1.933,
+          "hourlyRmseKw": 20.148
+        },
+        {
+          "solarflowMWh": 415.766,
+          "pvwattsMWh": 412.565,
+          "biasPct": 0.776,
+          "hourlyRmseKw": 16.602
+        },
+        {
+          "solarflowMWh": 453.819,
+          "pvwattsMWh": 451.928,
+          "biasPct": 0.418,
+          "hourlyRmseKw": 22.509
+        }
+      ],
+      "skyMask": {
+        "solarflowMWh": 5144.9,
+        "pvwattsMWh": 5018.99,
+        "biasPct": 2.509,
+        "hourlyRmseKw": 29.204
+      },
+      "skyMaskMonths": [
+        {
+          "solarflowMWh": 501.122,
+          "pvwattsMWh": 497.846,
+          "biasPct": 0.658,
+          "hourlyRmseKw": 29.026
+        },
+        {
+          "solarflowMWh": 461.379,
+          "pvwattsMWh": 455.772,
+          "biasPct": 1.23,
+          "hourlyRmseKw": 29.305
+        },
+        {
+          "solarflowMWh": 501.763,
+          "pvwattsMWh": 492.649,
+          "biasPct": 1.85,
+          "hourlyRmseKw": 24.784
+        },
+        {
+          "solarflowMWh": 467.823,
+          "pvwattsMWh": 454.828,
+          "biasPct": 2.857,
+          "hourlyRmseKw": 29.009
+        },
+        {
+          "solarflowMWh": 436.479,
+          "pvwattsMWh": 417.97,
+          "biasPct": 4.428,
+          "hourlyRmseKw": 36.25
+        },
+        {
+          "solarflowMWh": 392.314,
+          "pvwattsMWh": 373.124,
+          "biasPct": 5.143,
+          "hourlyRmseKw": 38.297
+        },
+        {
+          "solarflowMWh": 377.456,
+          "pvwattsMWh": 358.365,
+          "biasPct": 5.327,
+          "hourlyRmseKw": 37.834
+        },
+        {
+          "solarflowMWh": 377.732,
+          "pvwattsMWh": 361.77,
+          "biasPct": 4.412,
+          "hourlyRmseKw": 32.69
+        },
+        {
+          "solarflowMWh": 354.183,
+          "pvwattsMWh": 342.584,
+          "biasPct": 3.386,
+          "hourlyRmseKw": 25.671
+        },
+        {
+          "solarflowMWh": 406.477,
+          "pvwattsMWh": 399.59,
+          "biasPct": 1.724,
+          "hourlyRmseKw": 18.885
+        },
+        {
+          "solarflowMWh": 415.015,
+          "pvwattsMWh": 412.565,
+          "biasPct": 0.594,
+          "hourlyRmseKw": 16.276
+        },
+        {
+          "solarflowMWh": 453.158,
+          "pvwattsMWh": 451.928,
+          "biasPct": 0.272,
+          "hourlyRmseKw": 22.606
+        }
+      ]
+    },
+    {
+      "mode": "Fixed",
+      "pitch": 7,
+      "tilt": 10,
+      "kw": 2844.0,
+      "gcr": 0.6857142857142857,
+      "solarflowMWh": 4479.958,
+      "pvwattsMWh": 4375.763,
+      "biasPct": 2.381,
+      "hourlyRmseKw": 24.983,
+      "months": [
+        {
+          "solarflowMWh": 437.833,
+          "pvwattsMWh": 435.014,
+          "biasPct": 0.648,
+          "hourlyRmseKw": 27.309
+        },
+        {
+          "solarflowMWh": 401.372,
+          "pvwattsMWh": 396.846,
+          "biasPct": 1.14,
+          "hourlyRmseKw": 25.601
+        },
+        {
+          "solarflowMWh": 436.33,
+          "pvwattsMWh": 428.914,
+          "biasPct": 1.729,
+          "hourlyRmseKw": 20.889
+        },
+        {
+          "solarflowMWh": 406.871,
+          "pvwattsMWh": 396.052,
+          "biasPct": 2.732,
+          "hourlyRmseKw": 24.341
+        },
+        {
+          "solarflowMWh": 379.839,
+          "pvwattsMWh": 364.303,
+          "biasPct": 4.264,
+          "hourlyRmseKw": 30.434
+        },
+        {
+          "solarflowMWh": 341.488,
+          "pvwattsMWh": 325.348,
+          "biasPct": 4.961,
+          "hourlyRmseKw": 32.221
+        },
+        {
+          "solarflowMWh": 328.63,
+          "pvwattsMWh": 312.599,
+          "biasPct": 5.128,
+          "hourlyRmseKw": 31.77
+        },
+        {
+          "solarflowMWh": 328.863,
+          "pvwattsMWh": 315.563,
+          "biasPct": 4.215,
+          "hourlyRmseKw": 27.278
+        },
+        {
+          "solarflowMWh": 308.291,
+          "pvwattsMWh": 298.729,
+          "biasPct": 3.201,
+          "hourlyRmseKw": 21.303
+        },
+        {
+          "solarflowMWh": 353.644,
+          "pvwattsMWh": 348.133,
+          "biasPct": 1.583,
+          "hourlyRmseKw": 15.843
+        },
+        {
+          "solarflowMWh": 361.111,
+          "pvwattsMWh": 359.422,
+          "biasPct": 0.47,
+          "hourlyRmseKw": 14.201
+        },
+        {
+          "solarflowMWh": 395.685,
+          "pvwattsMWh": 394.841,
+          "biasPct": 0.214,
+          "hourlyRmseKw": 20.773
+        }
+      ],
+      "skyMask": {
+        "solarflowMWh": 4475.458,
+        "pvwattsMWh": 4375.763,
+        "biasPct": 2.278,
+        "hourlyRmseKw": 24.441
+      },
+      "skyMaskMonths": [
+        {
+          "solarflowMWh": 437.558,
+          "pvwattsMWh": 435.014,
+          "biasPct": 0.585,
+          "hourlyRmseKw": 27.32
+        },
+        {
+          "solarflowMWh": 401.107,
+          "pvwattsMWh": 396.846,
+          "biasPct": 1.074,
+          "hourlyRmseKw": 25.477
+        },
+        {
+          "solarflowMWh": 435.965,
+          "pvwattsMWh": 428.914,
+          "biasPct": 1.644,
+          "hourlyRmseKw": 20.434
+        },
+        {
+          "solarflowMWh": 406.503,
+          "pvwattsMWh": 396.052,
+          "biasPct": 2.639,
+          "hourlyRmseKw": 23.668
+        },
+        {
+          "solarflowMWh": 379.382,
+          "pvwattsMWh": 364.303,
+          "biasPct": 4.139,
+          "hourlyRmseKw": 29.548
+        },
+        {
+          "solarflowMWh": 341.036,
+          "pvwattsMWh": 325.348,
+          "biasPct": 4.822,
+          "hourlyRmseKw": 31.328
+        },
+        {
+          "solarflowMWh": 328.158,
+          "pvwattsMWh": 312.599,
+          "biasPct": 4.977,
+          "hourlyRmseKw": 30.836
+        },
+        {
+          "solarflowMWh": 328.394,
+          "pvwattsMWh": 315.563,
+          "biasPct": 4.066,
+          "hourlyRmseKw": 26.352
+        },
+        {
+          "solarflowMWh": 307.886,
+          "pvwattsMWh": 298.729,
+          "biasPct": 3.065,
+          "hourlyRmseKw": 20.514
+        },
+        {
+          "solarflowMWh": 353.283,
+          "pvwattsMWh": 348.133,
+          "biasPct": 1.479,
+          "hourlyRmseKw": 15.369
+        },
+        {
+          "solarflowMWh": 360.787,
+          "pvwattsMWh": 359.422,
+          "biasPct": 0.38,
+          "hourlyRmseKw": 14.173
+        },
+        {
+          "solarflowMWh": 395.399,
+          "pvwattsMWh": 394.841,
+          "biasPct": 0.141,
+          "hourlyRmseKw": 20.863
+        }
+      ]
+    },
+    {
+      "mode": "Fixed",
+      "pitch": 8,
+      "tilt": 10,
+      "kw": 2460.0,
+      "gcr": 0.6,
+      "solarflowMWh": 3875.282,
+      "pvwattsMWh": 3790.694,
+      "biasPct": 2.231,
+      "hourlyRmseKw": 20.982,
+      "months": [
+        {
+          "solarflowMWh": 378.803,
+          "pvwattsMWh": 376.712,
+          "biasPct": 0.555,
+          "hourlyRmseKw": 23.694
+        },
+        {
+          "solarflowMWh": 347.178,
+          "pvwattsMWh": 343.616,
+          "biasPct": 1.037,
+          "hourlyRmseKw": 21.99
+        },
+        {
+          "solarflowMWh": 377.416,
+          "pvwattsMWh": 371.469,
+          "biasPct": 1.601,
+          "hourlyRmseKw": 17.502
+        },
+        {
+          "solarflowMWh": 351.935,
+          "pvwattsMWh": 343.034,
+          "biasPct": 2.595,
+          "hourlyRmseKw": 20.226
+        },
+        {
+          "solarflowMWh": 328.552,
+          "pvwattsMWh": 315.663,
+          "biasPct": 4.083,
+          "hourlyRmseKw": 25.264
+        },
+        {
+          "solarflowMWh": 295.38,
+          "pvwattsMWh": 281.958,
+          "biasPct": 4.76,
+          "hourlyRmseKw": 26.809
+        },
+        {
+          "solarflowMWh": 284.258,
+          "pvwattsMWh": 270.954,
+          "biasPct": 4.91,
+          "hourlyRmseKw": 26.371
+        },
+        {
+          "solarflowMWh": 284.46,
+          "pvwattsMWh": 273.521,
+          "biasPct": 3.999,
+          "hourlyRmseKw": 22.484
+        },
+        {
+          "solarflowMWh": 266.665,
+          "pvwattsMWh": 258.893,
+          "biasPct": 3.002,
+          "hourlyRmseKw": 17.468
+        },
+        {
+          "solarflowMWh": 305.908,
+          "pvwattsMWh": 301.594,
+          "biasPct": 1.43,
+          "hourlyRmseKw": 13.167
+        },
+        {
+          "solarflowMWh": 312.389,
+          "pvwattsMWh": 311.33,
+          "biasPct": 0.34,
+          "hourlyRmseKw": 12.369
+        },
+        {
+          "solarflowMWh": 342.337,
+          "pvwattsMWh": 341.952,
+          "biasPct": 0.113,
+          "hourlyRmseKw": 18.209
+        }
+      ],
+      "skyMask": {
+        "solarflowMWh": 3872.94,
+        "pvwattsMWh": 3790.694,
+        "biasPct": 2.17,
+        "hourlyRmseKw": 20.711
+      },
+      "skyMaskMonths": [
+        {
+          "solarflowMWh": 378.66,
+          "pvwattsMWh": 376.712,
+          "biasPct": 0.517,
+          "hourlyRmseKw": 23.709
+        },
+        {
+          "solarflowMWh": 347.04,
+          "pvwattsMWh": 343.616,
+          "biasPct": 0.997,
+          "hourlyRmseKw": 21.936
+        },
+        {
+          "solarflowMWh": 377.226,
+          "pvwattsMWh": 371.469,
+          "biasPct": 1.55,
+          "hourlyRmseKw": 17.278
+        },
+        {
+          "solarflowMWh": 351.743,
+          "pvwattsMWh": 343.034,
+          "biasPct": 2.539,
+          "hourlyRmseKw": 19.882
+        },
+        {
+          "solarflowMWh": 328.315,
+          "pvwattsMWh": 315.663,
+          "biasPct": 4.008,
+          "hourlyRmseKw": 24.806
+        },
+        {
+          "solarflowMWh": 295.145,
+          "pvwattsMWh": 281.958,
+          "biasPct": 4.677,
+          "hourlyRmseKw": 26.347
+        },
+        {
+          "solarflowMWh": 284.012,
+          "pvwattsMWh": 270.954,
+          "biasPct": 4.819,
+          "hourlyRmseKw": 25.888
+        },
+        {
+          "solarflowMWh": 284.216,
+          "pvwattsMWh": 273.521,
+          "biasPct": 3.91,
+          "hourlyRmseKw": 22.006
+        },
+        {
+          "solarflowMWh": 266.454,
+          "pvwattsMWh": 258.893,
+          "biasPct": 2.921,
+          "hourlyRmseKw": 17.064
+        },
+        {
+          "solarflowMWh": 305.72,
+          "pvwattsMWh": 301.594,
+          "biasPct": 1.368,
+          "hourlyRmseKw": 12.94
+        },
+        {
+          "solarflowMWh": 312.22,
+          "pvwattsMWh": 311.33,
+          "biasPct": 0.286,
+          "hourlyRmseKw": 12.38
+        },
+        {
+          "solarflowMWh": 342.188,
+          "pvwattsMWh": 341.952,
+          "biasPct": 0.069,
+          "hourlyRmseKw": 18.268
+        }
+      ]
+    },
+    {
+      "mode": "Fixed",
+      "pitch": 10,
+      "tilt": 10,
+      "kw": 2040.0,
+      "gcr": 0.48,
+      "solarflowMWh": 3213.783,
+      "pvwattsMWh": 3147.818,
+      "biasPct": 2.096,
+      "hourlyRmseKw": 16.952,
+      "months": [
+        {
+          "solarflowMWh": 314.133,
+          "pvwattsMWh": 312.684,
+          "biasPct": 0.464,
+          "hourlyRmseKw": 19.687
+        },
+        {
+          "solarflowMWh": 287.904,
+          "pvwattsMWh": 285.218,
+          "biasPct": 0.942,
+          "hourlyRmseKw": 18.136
+        },
+        {
+          "solarflowMWh": 312.979,
+          "pvwattsMWh": 308.402,
+          "biasPct": 1.484,
+          "hourlyRmseKw": 14.107
+        },
+        {
+          "solarflowMWh": 291.848,
+          "pvwattsMWh": 284.813,
+          "biasPct": 2.47,
+          "hourlyRmseKw": 16.158
+        },
+        {
+          "solarflowMWh": 272.458,
+          "pvwattsMWh": 262.182,
+          "biasPct": 3.919,
+          "hourlyRmseKw": 20.159
+        },
+        {
+          "solarflowMWh": 244.949,
+          "pvwattsMWh": 234.225,
+          "biasPct": 4.579,
+          "hourlyRmseKw": 21.439
+        },
+        {
+          "solarflowMWh": 235.726,
+          "pvwattsMWh": 225.117,
+          "biasPct": 4.713,
+          "hourlyRmseKw": 21.043
+        },
+        {
+          "solarflowMWh": 235.893,
+          "pvwattsMWh": 227.247,
+          "biasPct": 3.805,
+          "hourlyRmseKw": 17.82
+        },
+        {
+          "solarflowMWh": 221.137,
+          "pvwattsMWh": 215.066,
+          "biasPct": 2.823,
+          "hourlyRmseKw": 13.781
+        },
+        {
+          "solarflowMWh": 253.681,
+          "pvwattsMWh": 250.451,
+          "biasPct": 1.289,
+          "hourlyRmseKw": 10.532
+        },
+        {
+          "solarflowMWh": 259.104,
+          "pvwattsMWh": 258.514,
+          "biasPct": 0.228,
+          "hourlyRmseKw": 10.432
+        },
+        {
+          "solarflowMWh": 283.97,
+          "pvwattsMWh": 283.898,
+          "biasPct": 0.026,
+          "hourlyRmseKw": 15.349
+        }
+      ],
+      "skyMask": {
+        "solarflowMWh": 3212.848,
+        "pvwattsMWh": 3147.818,
+        "biasPct": 2.066,
+        "hourlyRmseKw": 16.849
+      },
+      "skyMaskMonths": [
+        {
+          "solarflowMWh": 314.076,
+          "pvwattsMWh": 312.684,
+          "biasPct": 0.445,
+          "hourlyRmseKw": 19.697
+        },
+        {
+          "solarflowMWh": 287.849,
+          "pvwattsMWh": 285.218,
+          "biasPct": 0.922,
+          "hourlyRmseKw": 18.118
+        },
+        {
+          "solarflowMWh": 312.904,
+          "pvwattsMWh": 308.402,
+          "biasPct": 1.459,
+          "hourlyRmseKw": 14.023
+        },
+        {
+          "solarflowMWh": 291.772,
+          "pvwattsMWh": 284.813,
+          "biasPct": 2.443,
+          "hourlyRmseKw": 16.023
+        },
+        {
+          "solarflowMWh": 272.363,
+          "pvwattsMWh": 262.182,
+          "biasPct": 3.883,
+          "hourlyRmseKw": 19.978
+        },
+        {
+          "solarflowMWh": 244.855,
+          "pvwattsMWh": 234.225,
+          "biasPct": 4.539,
+          "hourlyRmseKw": 21.256
+        },
+        {
+          "solarflowMWh": 235.628,
+          "pvwattsMWh": 225.117,
+          "biasPct": 4.669,
+          "hourlyRmseKw": 20.852
+        },
+        {
+          "solarflowMWh": 235.796,
+          "pvwattsMWh": 227.247,
+          "biasPct": 3.762,
+          "hourlyRmseKw": 17.631
+        },
+        {
+          "solarflowMWh": 221.053,
+          "pvwattsMWh": 215.066,
+          "biasPct": 2.784,
+          "hourlyRmseKw": 13.623
+        },
+        {
+          "solarflowMWh": 253.606,
+          "pvwattsMWh": 250.451,
+          "biasPct": 1.259,
+          "hourlyRmseKw": 10.45
+        },
+        {
+          "solarflowMWh": 259.036,
+          "pvwattsMWh": 258.514,
+          "biasPct": 0.202,
+          "hourlyRmseKw": 10.446
+        },
+        {
+          "solarflowMWh": 283.911,
+          "pvwattsMWh": 283.898,
+          "biasPct": 0.005,
+          "hourlyRmseKw": 15.377
+        }
+      ]
+    },
+    {
+      "mode": "Fixed",
+      "pitch": 6,
+      "tilt": 20,
+      "kw": 3276.0,
+      "gcr": 0.7999999999999999,
+      "solarflowMWh": 5137.597,
+      "pvwattsMWh": 4952.176,
+      "biasPct": 3.744,
+      "hourlyRmseKw": 42.606,
+      "months": [
+        {
+          "solarflowMWh": 524.934,
+          "pvwattsMWh": 525.249,
+          "biasPct": -0.06,
+          "hourlyRmseKw": 21.483
+        },
+        {
+          "solarflowMWh": 475.74,
+          "pvwattsMWh": 471.323,
+          "biasPct": 0.937,
+          "hourlyRmseKw": 23.916
+        },
+        {
+          "solarflowMWh": 503.356,
+          "pvwattsMWh": 490.596,
+          "biasPct": 2.601,
+          "hourlyRmseKw": 30.983
+        },
+        {
+          "solarflowMWh": 453.684,
+          "pvwattsMWh": 433.117,
+          "biasPct": 4.749,
+          "hourlyRmseKw": 44.434
+        },
+        {
+          "solarflowMWh": 415.222,
+          "pvwattsMWh": 384.664,
+          "biasPct": 7.944,
+          "hourlyRmseKw": 60.365
+        },
+        {
+          "solarflowMWh": 369.37,
+          "pvwattsMWh": 336.937,
+          "biasPct": 9.626,
+          "hourlyRmseKw": 65.142
+        },
+        {
+          "solarflowMWh": 358.049,
+          "pvwattsMWh": 326.083,
+          "biasPct": 9.803,
+          "hourlyRmseKw": 63.806
+        },
+        {
+          "solarflowMWh": 365.275,
+          "pvwattsMWh": 338.926,
+          "biasPct": 7.774,
+          "hourlyRmseKw": 53.981
+        },
+        {
+          "solarflowMWh": 349.974,
+          "pvwattsMWh": 332.003,
+          "biasPct": 5.413,
+          "hourlyRmseKw": 39.4
+        },
+        {
+          "solarflowMWh": 414.631,
+          "pvwattsMWh": 405.577,
+          "biasPct": 2.232,
+          "hourlyRmseKw": 24.787
+        },
+        {
+          "solarflowMWh": 431.761,
+          "pvwattsMWh": 430.29,
+          "biasPct": 0.342,
+          "hourlyRmseKw": 17.172
+        },
+        {
+          "solarflowMWh": 475.601,
+          "pvwattsMWh": 477.411,
+          "biasPct": -0.379,
+          "hourlyRmseKw": 19.665
+        }
+      ],
+      "skyMask": {
+        "solarflowMWh": 5108.182,
+        "pvwattsMWh": 4952.176,
+        "biasPct": 3.15,
+        "hourlyRmseKw": 38.47
+      },
+      "skyMaskMonths": [
+        {
+          "solarflowMWh": 523.219,
+          "pvwattsMWh": 525.249,
+          "biasPct": -0.387,
+          "hourlyRmseKw": 22.507
+        },
+        {
+          "solarflowMWh": 474.03,
+          "pvwattsMWh": 471.323,
+          "biasPct": 0.574,
+          "hourlyRmseKw": 23.159
+        },
+        {
+          "solarflowMWh": 500.959,
+          "pvwattsMWh": 490.596,
+          "biasPct": 2.112,
+          "hourlyRmseKw": 27.256
+        },
+        {
+          "solarflowMWh": 451.254,
+          "pvwattsMWh": 433.117,
+          "biasPct": 4.188,
+          "hourlyRmseKw": 39.628
+        },
+        {
+          "solarflowMWh": 412.203,
+          "pvwattsMWh": 384.664,
+          "biasPct": 7.159,
+          "hourlyRmseKw": 54.27
+        },
+        {
+          "solarflowMWh": 366.379,
+          "pvwattsMWh": 336.937,
+          "biasPct": 8.738,
+          "hourlyRmseKw": 59.004
+        },
+        {
+          "solarflowMWh": 354.93,
+          "pvwattsMWh": 326.083,
+          "biasPct": 8.846,
+          "hourlyRmseKw": 57.397
+        },
+        {
+          "solarflowMWh": 362.182,
+          "pvwattsMWh": 338.926,
+          "biasPct": 6.862,
+          "hourlyRmseKw": 47.593
+        },
+        {
+          "solarflowMWh": 347.304,
+          "pvwattsMWh": 332.003,
+          "biasPct": 4.609,
+          "hourlyRmseKw": 33.864
+        },
+        {
+          "solarflowMWh": 412.274,
+          "pvwattsMWh": 405.577,
+          "biasPct": 1.651,
+          "hourlyRmseKw": 21.147
+        },
+        {
+          "solarflowMWh": 429.664,
+          "pvwattsMWh": 430.29,
+          "biasPct": -0.145,
+          "hourlyRmseKw": 17.262
+        },
+        {
+          "solarflowMWh": 473.783,
+          "pvwattsMWh": 477.411,
+          "biasPct": -0.76,
+          "hourlyRmseKw": 21.266
+        }
+      ]
+    },
+    {
+      "mode": "Fixed",
+      "pitch": 7,
+      "tilt": 20,
+      "kw": 2856.0,
+      "gcr": 0.6857142857142857,
+      "solarflowMWh": 4498.571,
+      "pvwattsMWh": 4372.678,
+      "biasPct": 2.879,
+      "hourlyRmseKw": 32.697,
+      "months": [
+        {
+          "solarflowMWh": 464.256,
+          "pvwattsMWh": 466.735,
+          "biasPct": -0.531,
+          "hourlyRmseKw": 21.847
+        },
+        {
+          "solarflowMWh": 417.144,
+          "pvwattsMWh": 415.368,
+          "biasPct": 0.427,
+          "hourlyRmseKw": 21.492
+        },
+        {
+          "solarflowMWh": 438.823,
+          "pvwattsMWh": 430.778,
+          "biasPct": 1.868,
+          "hourlyRmseKw": 22.472
+        },
+        {
+          "solarflowMWh": 395.519,
+          "pvwattsMWh": 380.534,
+          "biasPct": 3.938,
+          "hourlyRmseKw": 33.006
+        },
+        {
+          "solarflowMWh": 361.988,
+          "pvwattsMWh": 338.81,
+          "biasPct": 6.841,
+          "hourlyRmseKw": 45.667
+        },
+        {
+          "solarflowMWh": 322.015,
+          "pvwattsMWh": 297.115,
+          "biasPct": 8.381,
+          "hourlyRmseKw": 49.881
+        },
+        {
+          "solarflowMWh": 312.146,
+          "pvwattsMWh": 287.805,
+          "biasPct": 8.457,
+          "hourlyRmseKw": 48.403
+        },
+        {
+          "solarflowMWh": 318.445,
+          "pvwattsMWh": 299.061,
+          "biasPct": 6.481,
+          "hourlyRmseKw": 39.701
+        },
+        {
+          "solarflowMWh": 305.106,
+          "pvwattsMWh": 292.655,
+          "biasPct": 4.254,
+          "hourlyRmseKw": 27.817
+        },
+        {
+          "solarflowMWh": 361.74,
+          "pvwattsMWh": 356.842,
+          "biasPct": 1.372,
+          "hourlyRmseKw": 17.56
+        },
+        {
+          "solarflowMWh": 379.559,
+          "pvwattsMWh": 381.062,
+          "biasPct": -0.394,
+          "hourlyRmseKw": 16.005
+        },
+        {
+          "solarflowMWh": 421.83,
+          "pvwattsMWh": 425.912,
+          "biasPct": -0.958,
+          "hourlyRmseKw": 20.413
+        }
+      ],
+      "skyMask": {
+        "solarflowMWh": 4484.166,
+        "pvwattsMWh": 4372.678,
+        "biasPct": 2.55,
+        "hourlyRmseKw": 30.922
+      },
+      "skyMaskMonths": [
+        {
+          "solarflowMWh": 463.417,
+          "pvwattsMWh": 466.735,
+          "biasPct": -0.711,
+          "hourlyRmseKw": 22.644
+        },
+        {
+          "solarflowMWh": 416.306,
+          "pvwattsMWh": 415.368,
+          "biasPct": 0.226,
+          "hourlyRmseKw": 21.557
+        },
+        {
+          "solarflowMWh": 437.649,
+          "pvwattsMWh": 430.778,
+          "biasPct": 1.595,
+          "hourlyRmseKw": 20.981
+        },
+        {
+          "solarflowMWh": 394.329,
+          "pvwattsMWh": 380.534,
+          "biasPct": 3.625,
+          "hourlyRmseKw": 30.75
+        },
+        {
+          "solarflowMWh": 360.509,
+          "pvwattsMWh": 338.81,
+          "biasPct": 6.404,
+          "hourlyRmseKw": 42.727
+        },
+        {
+          "solarflowMWh": 320.55,
+          "pvwattsMWh": 297.115,
+          "biasPct": 7.887,
+          "hourlyRmseKw": 46.914
+        },
+        {
+          "solarflowMWh": 310.617,
+          "pvwattsMWh": 287.805,
+          "biasPct": 7.926,
+          "hourlyRmseKw": 45.307
+        },
+        {
+          "solarflowMWh": 316.929,
+          "pvwattsMWh": 299.061,
+          "biasPct": 5.975,
+          "hourlyRmseKw": 36.628
+        },
+        {
+          "solarflowMWh": 303.798,
+          "pvwattsMWh": 292.655,
+          "biasPct": 3.807,
+          "hourlyRmseKw": 25.238
+        },
+        {
+          "solarflowMWh": 360.586,
+          "pvwattsMWh": 356.842,
+          "biasPct": 1.049,
+          "hourlyRmseKw": 16.322
+        },
+        {
+          "solarflowMWh": 378.534,
+          "pvwattsMWh": 381.062,
+          "biasPct": -0.664,
+          "hourlyRmseKw": 16.837
+        },
+        {
+          "solarflowMWh": 420.942,
+          "pvwattsMWh": 425.912,
+          "biasPct": -1.167,
+          "hourlyRmseKw": 21.53
+        }
+      ]
+    },
+    {
+      "mode": "Fixed",
+      "pitch": 8,
+      "tilt": 20,
+      "kw": 2460.0,
+      "gcr": 0.6,
+      "solarflowMWh": 3880.618,
+      "pvwattsMWh": 3788.858,
+      "biasPct": 2.422,
+      "hourlyRmseKw": 26.401,
+      "months": [
+        {
+          "solarflowMWh": 402.467,
+          "pvwattsMWh": 405.494,
+          "biasPct": -0.746,
+          "hourlyRmseKw": 20.973
+        },
+        {
+          "solarflowMWh": 359.835,
+          "pvwattsMWh": 359.353,
+          "biasPct": 0.134,
+          "hourlyRmseKw": 19.029
+        },
+        {
+          "solarflowMWh": 377.978,
+          "pvwattsMWh": 372.51,
+          "biasPct": 1.468,
+          "hourlyRmseKw": 17.636
+        },
+        {
+          "solarflowMWh": 340.678,
+          "pvwattsMWh": 329.169,
+          "biasPct": 3.496,
+          "hourlyRmseKw": 25.844
+        },
+        {
+          "solarflowMWh": 311.797,
+          "pvwattsMWh": 293.465,
+          "biasPct": 6.247,
+          "hourlyRmseKw": 36.121
+        },
+        {
+          "solarflowMWh": 277.366,
+          "pvwattsMWh": 257.508,
+          "biasPct": 7.711,
+          "hourlyRmseKw": 39.763
+        },
+        {
+          "solarflowMWh": 268.865,
+          "pvwattsMWh": 249.558,
+          "biasPct": 7.737,
+          "hourlyRmseKw": 38.355
+        },
+        {
+          "solarflowMWh": 274.29,
+          "pvwattsMWh": 259.278,
+          "biasPct": 5.79,
+          "hourlyRmseKw": 30.821
+        },
+        {
+          "solarflowMWh": 262.801,
+          "pvwattsMWh": 253.587,
+          "biasPct": 3.634,
+          "hourlyRmseKw": 21.071
+        },
+        {
+          "solarflowMWh": 311.629,
+          "pvwattsMWh": 308.824,
+          "biasPct": 0.908,
+          "hourlyRmseKw": 13.951
+        },
+        {
+          "solarflowMWh": 327.206,
+          "pvwattsMWh": 329.807,
+          "biasPct": -0.788,
+          "hourlyRmseKw": 15.169
+        },
+        {
+          "solarflowMWh": 365.705,
+          "pvwattsMWh": 370.304,
+          "biasPct": -1.242,
+          "hourlyRmseKw": 19.487
+        }
+      ],
+      "skyMask": {
+        "solarflowMWh": 3872.738,
+        "pvwattsMWh": 3788.858,
+        "biasPct": 2.214,
+        "hourlyRmseKw": 25.53
+      },
+      "skyMaskMonths": [
+        {
+          "solarflowMWh": 402.009,
+          "pvwattsMWh": 405.494,
+          "biasPct": -0.86,
+          "hourlyRmseKw": 21.462
+        },
+        {
+          "solarflowMWh": 359.377,
+          "pvwattsMWh": 359.353,
+          "biasPct": 0.007,
+          "hourlyRmseKw": 19.193
+        },
+        {
+          "solarflowMWh": 377.335,
+          "pvwattsMWh": 372.51,
+          "biasPct": 1.295,
+          "hourlyRmseKw": 16.968
+        },
+        {
+          "solarflowMWh": 340.027,
+          "pvwattsMWh": 329.169,
+          "biasPct": 3.298,
+          "hourlyRmseKw": 24.653
+        },
+        {
+          "solarflowMWh": 310.988,
+          "pvwattsMWh": 293.465,
+          "biasPct": 5.971,
+          "hourlyRmseKw": 34.531
+        },
+        {
+          "solarflowMWh": 276.564,
+          "pvwattsMWh": 257.508,
+          "biasPct": 7.4,
+          "hourlyRmseKw": 38.156
+        },
+        {
+          "solarflowMWh": 268.029,
+          "pvwattsMWh": 249.558,
+          "biasPct": 7.402,
+          "hourlyRmseKw": 36.679
+        },
+        {
+          "solarflowMWh": 273.462,
+          "pvwattsMWh": 259.278,
+          "biasPct": 5.47,
+          "hourlyRmseKw": 29.165
+        },
+        {
+          "solarflowMWh": 262.086,
+          "pvwattsMWh": 253.587,
+          "biasPct": 3.351,
+          "hourlyRmseKw": 19.724
+        },
+        {
+          "solarflowMWh": 310.997,
+          "pvwattsMWh": 308.824,
+          "biasPct": 0.704,
+          "hourlyRmseKw": 13.515
+        },
+        {
+          "solarflowMWh": 326.645,
+          "pvwattsMWh": 329.807,
+          "biasPct": -0.959,
+          "hourlyRmseKw": 15.806
+        },
+        {
+          "solarflowMWh": 365.22,
+          "pvwattsMWh": 370.304,
+          "biasPct": -1.373,
+          "hourlyRmseKw": 20.164
+        }
+      ]
+    },
+    {
+      "mode": "Fixed",
+      "pitch": 10,
+      "tilt": 20,
+      "kw": 2040.0,
+      "gcr": 0.48,
+      "solarflowMWh": 3219.841,
+      "pvwattsMWh": 3158.278,
+      "biasPct": 1.949,
+      "hourlyRmseKw": 20.587,
+      "months": [
+        {
+          "solarflowMWh": 334.881,
+          "pvwattsMWh": 338.277,
+          "biasPct": -1.004,
+          "hourlyRmseKw": 18.917
+        },
+        {
+          "solarflowMWh": 298.4,
+          "pvwattsMWh": 298.968,
+          "biasPct": -0.19,
+          "hourlyRmseKw": 16.282
+        },
+        {
+          "solarflowMWh": 313.445,
+          "pvwattsMWh": 310.176,
+          "biasPct": 1.054,
+          "hourlyRmseKw": 13.526
+        },
+        {
+          "solarflowMWh": 282.514,
+          "pvwattsMWh": 274.181,
+          "biasPct": 3.039,
+          "hourlyRmseKw": 19.288
+        },
+        {
+          "solarflowMWh": 258.563,
+          "pvwattsMWh": 244.765,
+          "biasPct": 5.637,
+          "hourlyRmseKw": 27.229
+        },
+        {
+          "solarflowMWh": 230.011,
+          "pvwattsMWh": 214.907,
+          "biasPct": 7.028,
+          "hourlyRmseKw": 30.259
+        },
+        {
+          "solarflowMWh": 222.961,
+          "pvwattsMWh": 208.367,
+          "biasPct": 7.004,
+          "hourlyRmseKw": 28.995
+        },
+        {
+          "solarflowMWh": 227.46,
+          "pvwattsMWh": 216.447,
+          "biasPct": 5.088,
+          "hourlyRmseKw": 22.742
+        },
+        {
+          "solarflowMWh": 217.933,
+          "pvwattsMWh": 211.58,
+          "biasPct": 3.003,
+          "hourlyRmseKw": 15.171
+        },
+        {
+          "solarflowMWh": 258.46,
+          "pvwattsMWh": 257.344,
+          "biasPct": 0.434,
+          "hourlyRmseKw": 11.167
+        },
+        {
+          "solarflowMWh": 271.4,
+          "pvwattsMWh": 274.666,
+          "biasPct": -1.189,
+          "hourlyRmseKw": 14.218
+        },
+        {
+          "solarflowMWh": 303.813,
+          "pvwattsMWh": 308.6,
+          "biasPct": -1.551,
+          "hourlyRmseKw": 17.935
+        }
+      ],
+      "skyMask": {
+        "solarflowMWh": 3216.546,
+        "pvwattsMWh": 3158.278,
+        "biasPct": 1.845,
+        "hourlyRmseKw": 20.275
+      },
+      "skyMaskMonths": [
+        {
+          "solarflowMWh": 334.689,
+          "pvwattsMWh": 338.277,
+          "biasPct": -1.061,
+          "hourlyRmseKw": 19.147
+        },
+        {
+          "solarflowMWh": 298.208,
+          "pvwattsMWh": 298.968,
+          "biasPct": -0.254,
+          "hourlyRmseKw": 16.406
+        },
+        {
+          "solarflowMWh": 313.176,
+          "pvwattsMWh": 310.176,
+          "biasPct": 0.967,
+          "hourlyRmseKw": 13.33
+        },
+        {
+          "solarflowMWh": 282.241,
+          "pvwattsMWh": 274.181,
+          "biasPct": 2.94,
+          "hourlyRmseKw": 18.815
+        },
+        {
+          "solarflowMWh": 258.225,
+          "pvwattsMWh": 244.765,
+          "biasPct": 5.499,
+          "hourlyRmseKw": 26.574
+        },
+        {
+          "solarflowMWh": 229.675,
+          "pvwattsMWh": 214.907,
+          "biasPct": 6.872,
+          "hourlyRmseKw": 29.596
+        },
+        {
+          "solarflowMWh": 222.611,
+          "pvwattsMWh": 208.367,
+          "biasPct": 6.837,
+          "hourlyRmseKw": 28.303
+        },
+        {
+          "solarflowMWh": 227.114,
+          "pvwattsMWh": 216.447,
+          "biasPct": 4.928,
+          "hourlyRmseKw": 22.064
+        },
+        {
+          "solarflowMWh": 217.634,
+          "pvwattsMWh": 211.58,
+          "biasPct": 2.861,
+          "hourlyRmseKw": 14.649
+        },
+        {
+          "solarflowMWh": 258.196,
+          "pvwattsMWh": 257.344,
+          "biasPct": 0.331,
+          "hourlyRmseKw": 11.109
+        },
+        {
+          "solarflowMWh": 271.165,
+          "pvwattsMWh": 274.666,
+          "biasPct": -1.274,
+          "hourlyRmseKw": 14.543
+        },
+        {
+          "solarflowMWh": 303.61,
+          "pvwattsMWh": 308.6,
+          "biasPct": -1.617,
+          "hourlyRmseKw": 18.242
+        }
+      ]
+    },
+    {
+      "mode": "Tracker",
+      "pitch": 6,
+      "tilt": null,
+      "kw": 3360.0,
+      "gcr": 0.7999999999999999,
+      "solarflowMWh": 5596.47,
+      "pvwattsMWh": 5518.026,
+      "biasPct": 1.422,
+      "hourlyRmseKw": 29.427,
+      "months": [
+        {
+          "solarflowMWh": 518.251,
+          "pvwattsMWh": 512.065,
+          "biasPct": 1.208,
+          "hourlyRmseKw": 38.47
+        },
+        {
+          "solarflowMWh": 489.206,
+          "pvwattsMWh": 484.309,
+          "biasPct": 1.011,
+          "hourlyRmseKw": 34.678
+        },
+        {
+          "solarflowMWh": 548.774,
+          "pvwattsMWh": 544.364,
+          "biasPct": 0.81,
+          "hourlyRmseKw": 25.323
+        },
+        {
+          "solarflowMWh": 527.808,
+          "pvwattsMWh": 523.272,
+          "biasPct": 0.867,
+          "hourlyRmseKw": 24.084
+        },
+        {
+          "solarflowMWh": 497.138,
+          "pvwattsMWh": 488.825,
+          "biasPct": 1.701,
+          "hourlyRmseKw": 29.278
+        },
+        {
+          "solarflowMWh": 450.427,
+          "pvwattsMWh": 442.437,
+          "biasPct": 1.806,
+          "hourlyRmseKw": 28.354
+        },
+        {
+          "solarflowMWh": 427.98,
+          "pvwattsMWh": 417.181,
+          "biasPct": 2.589,
+          "hourlyRmseKw": 33.522
+        },
+        {
+          "solarflowMWh": 420.512,
+          "pvwattsMWh": 411.376,
+          "biasPct": 2.221,
+          "hourlyRmseKw": 30.437
+        },
+        {
+          "solarflowMWh": 386.415,
+          "pvwattsMWh": 377.956,
+          "biasPct": 2.238,
+          "hourlyRmseKw": 27.838
+        },
+        {
+          "solarflowMWh": 435.455,
+          "pvwattsMWh": 430.118,
+          "biasPct": 1.241,
+          "hourlyRmseKw": 24.815
+        },
+        {
+          "solarflowMWh": 430.773,
+          "pvwattsMWh": 426.948,
+          "biasPct": 0.896,
+          "hourlyRmseKw": 22.23
+        },
+        {
+          "solarflowMWh": 463.732,
+          "pvwattsMWh": 459.176,
+          "biasPct": 0.992,
+          "hourlyRmseKw": 29.959
+        }
+      ],
+      "skyMask": {
+        "solarflowMWh": 5575.416,
+        "pvwattsMWh": 5518.026,
+        "biasPct": 1.04,
+        "hourlyRmseKw": 28.064
+      },
+      "skyMaskMonths": [
+        {
+          "solarflowMWh": 516.956,
+          "pvwattsMWh": 512.065,
+          "biasPct": 0.955,
+          "hourlyRmseKw": 38.54
+        },
+        {
+          "solarflowMWh": 487.971,
+          "pvwattsMWh": 484.309,
+          "biasPct": 0.756,
+          "hourlyRmseKw": 34.651
+        },
+        {
+          "solarflowMWh": 547.077,
+          "pvwattsMWh": 544.364,
+          "biasPct": 0.498,
+          "hourlyRmseKw": 24.701
+        },
+        {
+          "solarflowMWh": 526.105,
+          "pvwattsMWh": 523.272,
+          "biasPct": 0.541,
+          "hourlyRmseKw": 22.979
+        },
+        {
+          "solarflowMWh": 494.998,
+          "pvwattsMWh": 488.825,
+          "biasPct": 1.263,
+          "hourlyRmseKw": 26.833
+        },
+        {
+          "solarflowMWh": 448.306,
+          "pvwattsMWh": 442.437,
+          "biasPct": 1.327,
+          "hourlyRmseKw": 26.152
+        },
+        {
+          "solarflowMWh": 425.757,
+          "pvwattsMWh": 417.181,
+          "biasPct": 2.056,
+          "hourlyRmseKw": 30.216
+        },
+        {
+          "solarflowMWh": 418.283,
+          "pvwattsMWh": 411.376,
+          "biasPct": 1.679,
+          "hourlyRmseKw": 27.569
+        },
+        {
+          "solarflowMWh": 384.461,
+          "pvwattsMWh": 377.956,
+          "biasPct": 1.721,
+          "hourlyRmseKw": 25.137
+        },
+        {
+          "solarflowMWh": 433.778,
+          "pvwattsMWh": 430.118,
+          "biasPct": 0.851,
+          "hourlyRmseKw": 23.469
+        },
+        {
+          "solarflowMWh": 429.295,
+          "pvwattsMWh": 426.948,
+          "biasPct": 0.55,
+          "hourlyRmseKw": 21.843
+        },
+        {
+          "solarflowMWh": 462.427,
+          "pvwattsMWh": 459.176,
+          "biasPct": 0.708,
+          "hourlyRmseKw": 30.05
+        }
+      ]
+    },
+    {
+      "mode": "Tracker",
+      "pitch": 7,
+      "tilt": null,
+      "kw": 2868.0,
+      "gcr": 0.6857142857142857,
+      "solarflowMWh": 4935.23,
+      "pvwattsMWh": 4920.545,
+      "biasPct": 0.298,
+      "hourlyRmseKw": 26.458,
+      "months": [
+        {
+          "solarflowMWh": 461.647,
+          "pvwattsMWh": 461.619,
+          "biasPct": 0.006,
+          "hourlyRmseKw": 32.685
+        },
+        {
+          "solarflowMWh": 436.096,
+          "pvwattsMWh": 436.584,
+          "biasPct": -0.112,
+          "hourlyRmseKw": 29.322
+        },
+        {
+          "solarflowMWh": 486.935,
+          "pvwattsMWh": 488.535,
+          "biasPct": -0.328,
+          "hourlyRmseKw": 23.81
+        },
+        {
+          "solarflowMWh": 465.906,
+          "pvwattsMWh": 467.014,
+          "biasPct": -0.237,
+          "hourlyRmseKw": 24.939
+        },
+        {
+          "solarflowMWh": 435.727,
+          "pvwattsMWh": 433.062,
+          "biasPct": 0.615,
+          "hourlyRmseKw": 27.131
+        },
+        {
+          "solarflowMWh": 394.581,
+          "pvwattsMWh": 392.045,
+          "biasPct": 0.647,
+          "hourlyRmseKw": 26.126
+        },
+        {
+          "solarflowMWh": 373.748,
+          "pvwattsMWh": 368.322,
+          "biasPct": 1.473,
+          "hourlyRmseKw": 29.664
+        },
+        {
+          "solarflowMWh": 367.355,
+          "pvwattsMWh": 363.454,
+          "biasPct": 1.073,
+          "hourlyRmseKw": 27.547
+        },
+        {
+          "solarflowMWh": 337.341,
+          "pvwattsMWh": 333.715,
+          "biasPct": 1.086,
+          "hourlyRmseKw": 24.484
+        },
+        {
+          "solarflowMWh": 383.835,
+          "pvwattsMWh": 383.552,
+          "biasPct": 0.074,
+          "hourlyRmseKw": 24.172
+        },
+        {
+          "solarflowMWh": 380.118,
+          "pvwattsMWh": 380.587,
+          "biasPct": -0.123,
+          "hourlyRmseKw": 20.338
+        },
+        {
+          "solarflowMWh": 411.943,
+          "pvwattsMWh": 412.056,
+          "biasPct": -0.027,
+          "hourlyRmseKw": 25.073
+        }
+      ],
+      "skyMask": {
+        "solarflowMWh": 4920.306,
+        "pvwattsMWh": 4920.545,
+        "biasPct": -0.005,
+        "hourlyRmseKw": 26.826
+      },
+      "skyMaskMonths": [
+        {
+          "solarflowMWh": 460.748,
+          "pvwattsMWh": 461.619,
+          "biasPct": -0.189,
+          "hourlyRmseKw": 33.555
+        },
+        {
+          "solarflowMWh": 435.203,
+          "pvwattsMWh": 436.584,
+          "biasPct": -0.316,
+          "hourlyRmseKw": 30.393
+        },
+        {
+          "solarflowMWh": 485.702,
+          "pvwattsMWh": 488.535,
+          "biasPct": -0.58,
+          "hourlyRmseKw": 25.111
+        },
+        {
+          "solarflowMWh": 464.692,
+          "pvwattsMWh": 467.014,
+          "biasPct": -0.497,
+          "hourlyRmseKw": 25.79
+        },
+        {
+          "solarflowMWh": 434.224,
+          "pvwattsMWh": 433.062,
+          "biasPct": 0.268,
+          "hourlyRmseKw": 27.196
+        },
+        {
+          "solarflowMWh": 393.089,
+          "pvwattsMWh": 392.045,
+          "biasPct": 0.266,
+          "hourlyRmseKw": 26.297
+        },
+        {
+          "solarflowMWh": 372.185,
+          "pvwattsMWh": 368.322,
+          "biasPct": 1.049,
+          "hourlyRmseKw": 28.756
+        },
+        {
+          "solarflowMWh": 365.784,
+          "pvwattsMWh": 363.454,
+          "biasPct": 0.641,
+          "hourlyRmseKw": 27.135
+        },
+        {
+          "solarflowMWh": 336.009,
+          "pvwattsMWh": 333.715,
+          "biasPct": 0.687,
+          "hourlyRmseKw": 24.15
+        },
+        {
+          "solarflowMWh": 382.663,
+          "pvwattsMWh": 383.552,
+          "biasPct": -0.232,
+          "hourlyRmseKw": 24.491
+        },
+        {
+          "solarflowMWh": 379.028,
+          "pvwattsMWh": 380.587,
+          "biasPct": -0.41,
+          "hourlyRmseKw": 21.149
+        },
+        {
+          "solarflowMWh": 410.98,
+          "pvwattsMWh": 412.056,
+          "biasPct": -0.261,
+          "hourlyRmseKw": 25.875
+        }
+      ]
+    },
+    {
+      "mode": "Tracker",
+      "pitch": 8,
+      "tilt": null,
+      "kw": 2532.0,
+      "gcr": 0.6,
+      "solarflowMWh": 4449.163,
+      "pvwattsMWh": 4473.099,
+      "biasPct": -0.535,
+      "hourlyRmseKw": 26.4,
+      "months": [
+        {
+          "solarflowMWh": 418.935,
+          "pvwattsMWh": 421.762,
+          "biasPct": -0.67,
+          "hourlyRmseKw": 28.646
+        },
+        {
+          "solarflowMWh": 394.355,
+          "pvwattsMWh": 397.651,
+          "biasPct": -0.829,
+          "hourlyRmseKw": 27.133
+        },
+        {
+          "solarflowMWh": 438.817,
+          "pvwattsMWh": 444.091,
+          "biasPct": -1.188,
+          "hourlyRmseKw": 26.453
+        },
+        {
+          "solarflowMWh": 420.282,
+          "pvwattsMWh": 424.514,
+          "biasPct": -0.997,
+          "hourlyRmseKw": 27.201
+        },
+        {
+          "solarflowMWh": 391.62,
+          "pvwattsMWh": 392.348,
+          "biasPct": -0.185,
+          "hourlyRmseKw": 26.721
+        },
+        {
+          "solarflowMWh": 354.585,
+          "pvwattsMWh": 355.395,
+          "biasPct": -0.228,
+          "hourlyRmseKw": 26.091
+        },
+        {
+          "solarflowMWh": 335.488,
+          "pvwattsMWh": 333.511,
+          "biasPct": 0.593,
+          "hourlyRmseKw": 28.413
+        },
+        {
+          "solarflowMWh": 329.25,
+          "pvwattsMWh": 328.807,
+          "biasPct": 0.135,
+          "hourlyRmseKw": 27.379
+        },
+        {
+          "solarflowMWh": 301.974,
+          "pvwattsMWh": 301.194,
+          "biasPct": 0.259,
+          "hourlyRmseKw": 24.224
+        },
+        {
+          "solarflowMWh": 347.54,
+          "pvwattsMWh": 350.459,
+          "biasPct": -0.833,
+          "hourlyRmseKw": 26.214
+        },
+        {
+          "solarflowMWh": 343.412,
+          "pvwattsMWh": 347.156,
+          "biasPct": -1.079,
+          "hourlyRmseKw": 23.246
+        },
+        {
+          "solarflowMWh": 372.906,
+          "pvwattsMWh": 376.211,
+          "biasPct": -0.878,
+          "hourlyRmseKw": 24.435
+        }
+      ],
+      "skyMask": {
+        "solarflowMWh": 4438.902,
+        "pvwattsMWh": 4473.099,
+        "biasPct": -0.765,
+        "hourlyRmseKw": 27.209
+      },
+      "skyMaskMonths": [
+        {
+          "solarflowMWh": 418.291,
+          "pvwattsMWh": 421.762,
+          "biasPct": -0.823,
+          "hourlyRmseKw": 29.583
+        },
+        {
+          "solarflowMWh": 393.747,
+          "pvwattsMWh": 397.651,
+          "biasPct": -0.982,
+          "hourlyRmseKw": 28.193
+        },
+        {
+          "solarflowMWh": 437.987,
+          "pvwattsMWh": 444.091,
+          "biasPct": -1.375,
+          "hourlyRmseKw": 27.722
+        },
+        {
+          "solarflowMWh": 419.449,
+          "pvwattsMWh": 424.514,
+          "biasPct": -1.193,
+          "hourlyRmseKw": 28.273
+        },
+        {
+          "solarflowMWh": 390.59,
+          "pvwattsMWh": 392.348,
+          "biasPct": -0.448,
+          "hourlyRmseKw": 27.538
+        },
+        {
+          "solarflowMWh": 353.561,
+          "pvwattsMWh": 355.395,
+          "biasPct": -0.516,
+          "hourlyRmseKw": 26.952
+        },
+        {
+          "solarflowMWh": 334.424,
+          "pvwattsMWh": 333.511,
+          "biasPct": 0.274,
+          "hourlyRmseKw": 28.533
+        },
+        {
+          "solarflowMWh": 328.195,
+          "pvwattsMWh": 328.807,
+          "biasPct": -0.186,
+          "hourlyRmseKw": 27.824
+        },
+        {
+          "solarflowMWh": 301.042,
+          "pvwattsMWh": 301.194,
+          "biasPct": -0.051,
+          "hourlyRmseKw": 24.658
+        },
+        {
+          "solarflowMWh": 346.719,
+          "pvwattsMWh": 350.459,
+          "biasPct": -1.067,
+          "hourlyRmseKw": 27.023
+        },
+        {
+          "solarflowMWh": 342.658,
+          "pvwattsMWh": 347.156,
+          "biasPct": -1.296,
+          "hourlyRmseKw": 24.292
+        },
+        {
+          "solarflowMWh": 372.238,
+          "pvwattsMWh": 376.211,
+          "biasPct": -1.056,
+          "hourlyRmseKw": 25.349
+        }
+      ]
+    },
+    {
+      "mode": "Tracker",
+      "pitch": 10,
+      "tilt": null,
+      "kw": 2040.0,
+      "gcr": 0.48,
+      "solarflowMWh": 3675.816,
+      "pvwattsMWh": 3734.714,
+      "biasPct": -1.577,
+      "hourlyRmseKw": 25.818,
+      "months": [
+        {
+          "solarflowMWh": 349.937,
+          "pvwattsMWh": 356.524,
+          "biasPct": -1.848,
+          "hourlyRmseKw": 26.863
+        },
+        {
+          "solarflowMWh": 330.187,
+          "pvwattsMWh": 336.978,
+          "biasPct": -2.015,
+          "hourlyRmseKw": 27.688
+        },
+        {
+          "solarflowMWh": 365.386,
+          "pvwattsMWh": 373.09,
+          "biasPct": -2.065,
+          "hourlyRmseKw": 26.814
+        },
+        {
+          "solarflowMWh": 347.061,
+          "pvwattsMWh": 353.504,
+          "biasPct": -1.823,
+          "hourlyRmseKw": 27.462
+        },
+        {
+          "solarflowMWh": 320.981,
+          "pvwattsMWh": 324.939,
+          "biasPct": -1.218,
+          "hourlyRmseKw": 26.749
+        },
+        {
+          "solarflowMWh": 290.328,
+          "pvwattsMWh": 294.292,
+          "biasPct": -1.347,
+          "hourlyRmseKw": 26.477
+        },
+        {
+          "solarflowMWh": 274.129,
+          "pvwattsMWh": 275.713,
+          "biasPct": -0.575,
+          "hourlyRmseKw": 26.128
+        },
+        {
+          "solarflowMWh": 269.143,
+          "pvwattsMWh": 271.91,
+          "biasPct": -1.017,
+          "hourlyRmseKw": 25.979
+        },
+        {
+          "solarflowMWh": 246.761,
+          "pvwattsMWh": 248.867,
+          "biasPct": -0.846,
+          "hourlyRmseKw": 23.473
+        },
+        {
+          "solarflowMWh": 286.388,
+          "pvwattsMWh": 291.649,
+          "biasPct": -1.804,
+          "hourlyRmseKw": 25.855
+        },
+        {
+          "solarflowMWh": 284.019,
+          "pvwattsMWh": 289.941,
+          "biasPct": -2.042,
+          "hourlyRmseKw": 23.477
+        },
+        {
+          "solarflowMWh": 311.496,
+          "pvwattsMWh": 317.306,
+          "biasPct": -1.831,
+          "hourlyRmseKw": 22.338
+        }
+      ],
+      "skyMask": {
+        "solarflowMWh": 3670.597,
+        "pvwattsMWh": 3734.714,
+        "biasPct": -1.717,
+        "hourlyRmseKw": 26.462
+      },
+      "skyMaskMonths": [
+        {
+          "solarflowMWh": 349.607,
+          "pvwattsMWh": 356.524,
+          "biasPct": -1.94,
+          "hourlyRmseKw": 27.519
+        },
+        {
+          "solarflowMWh": 329.869,
+          "pvwattsMWh": 336.978,
+          "biasPct": -2.11,
+          "hourlyRmseKw": 28.411
+        },
+        {
+          "solarflowMWh": 364.95,
+          "pvwattsMWh": 373.09,
+          "biasPct": -2.182,
+          "hourlyRmseKw": 27.636
+        },
+        {
+          "solarflowMWh": 346.635,
+          "pvwattsMWh": 353.504,
+          "biasPct": -1.943,
+          "hourlyRmseKw": 28.17
+        },
+        {
+          "solarflowMWh": 320.463,
+          "pvwattsMWh": 324.939,
+          "biasPct": -1.378,
+          "hourlyRmseKw": 27.43
+        },
+        {
+          "solarflowMWh": 289.816,
+          "pvwattsMWh": 294.292,
+          "biasPct": -1.521,
+          "hourlyRmseKw": 27.178
+        },
+        {
+          "solarflowMWh": 273.599,
+          "pvwattsMWh": 275.713,
+          "biasPct": -0.767,
+          "hourlyRmseKw": 26.555
+        },
+        {
+          "solarflowMWh": 268.611,
+          "pvwattsMWh": 271.91,
+          "biasPct": -1.213,
+          "hourlyRmseKw": 26.527
+        },
+        {
+          "solarflowMWh": 246.294,
+          "pvwattsMWh": 248.867,
+          "biasPct": -1.034,
+          "hourlyRmseKw": 23.984
+        },
+        {
+          "solarflowMWh": 285.977,
+          "pvwattsMWh": 291.649,
+          "biasPct": -1.945,
+          "hourlyRmseKw": 26.448
+        },
+        {
+          "solarflowMWh": 283.629,
+          "pvwattsMWh": 289.941,
+          "biasPct": -2.177,
+          "hourlyRmseKw": 24.19
+        },
+        {
+          "solarflowMWh": 311.148,
+          "pvwattsMWh": 317.306,
+          "biasPct": -1.941,
+          "hourlyRmseKw": 22.987
+        }
+      ]
+    }
+  ]
+}
