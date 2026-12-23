@@ -13,3 +13,5 @@
 *.csv
 *.pem
 *.key
+
+!docs/engine.zip

@@ -38,13 +38,13 @@ dialog{padding:0 20px 20px;width:min(1100px,96vw);max-height:90dvh}dialog .stick
 @media print{#controls,aside .row:not(:first-child),#reset,#pick,#status,#facts,#variants,header a{display:none}aside{overflow:visible}#values{gap:5px}}
 
 </style></head><body>
-<header><svg width="32" height="32" viewBox="0 0 36 36"><path d="M4 17A14 14 0 0129 10L18 17Z" fill="#edab47"/><path d="M2 21L32 12V18L2 27ZM7 29L32 22V27L13 33Z" fill="#125246"/></svg><strong>SolarFlow</strong><span class="badge">แปลงสมมติ</span><em></em><a class="desktop" href="./viewer.html" target="_blank">เดโม 3 แบบ ↗</a><button id="screen">เต็มจอ</button><button id="compare" disabled class="main">เปรียบเทียบ</button></header>
+<header><svg width="32" height="32" viewBox="0 0 36 36"><path d="M4 17A14 14 0 0129 10L18 17Z" fill="#edab47"/><path d="M2 21L32 12V18L2 27ZM7 29L32 22V27L13 33Z" fill="#125246"/></svg><strong>SolarFlow</strong><span class="badge">แปลงสมมติ</span><em></em><a class="desktop" href="./viewer.html" target="_blank">เดโม 3 แบบ ↗</a><a style="color:white;background:#105446;border-radius:8px;padding:8px;font-size:13px;text-decoration:none;white-space:nowrap" href="./live.html">นำเข้าโฉนด</a><button id="screen">เต็มจอ</button><button id="compare" disabled class="main">เปรียบเทียบ</button></header>
 <main><div id="map"><canvas id="plan"></canvas><div id="three"></div>
 <nav><button id="flat">ผัง 2D</button><button id="model">3D</button><button hidden id="wires">แนวสายไฟ</button><select aria-label="แผนที่สี" id="heat"><option value="">สีผัง</option><option value="poa">รังสี</option><option value="yield">ไฟ/แผง</option></select></nav><div id="zoom" hidden><button id="out">−</button><button id="fit">พอดี</button><button id="in">+</button></div><div id="context"></div><div id="tip" hidden></div></div>
 <aside>
 <div class="row"><h1 id="title">SolarFlow</h1><em></em><button id="reset">แบบสมดุล</button></div>
 <p id="info" class="muted"></p>
-<p style="margin:12px 0;padding:9px;background:#fff2d5;border-radius:8px">ผลจำลองล่วงหน้า 11,152 แบบ · เลือกเป้าหมายเพื่อเปลี่ยนผัง หรือเปิดเปรียบเทียบเพื่อดูระบบอื่น</p><p role="status" id="status"></p>
+<p style="margin:12px 0;padding:9px;background:#fff2d5;border-radius:8px"><a href="./live.html"><b>คำนวณสดจากพื้นที่ของคุณ ↗</b></a><br>ผลจำลองล่วงหน้า 11,152 แบบ · เลือกเป้าหมายเพื่อเปลี่ยนผัง หรือเปิดเปรียบเทียบเพื่อดูระบบอื่น</p><p role="status" id="status"></p>
 <div id="pick" hidden><label>เลือกตามเป้าหมาย<select id="goal"></select></label><p id="why"></p></div>
 <div id="resultPanel" hidden>
 <small>กำลังติดตั้ง DC</small><b id="capacity"></b><p id="count"></p><div id="values"></div>
