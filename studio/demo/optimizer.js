@@ -1,6 +1,7 @@
 import {scene} from './optScene'
 import {plan} from './optPlan'
 import {graphs} from './optGraphs'
+import {goalOptions,explainMetrics,explainFields} from './guide'
 const $=id=>document.getElementById(id), all=s=>[...document.querySelectorAll(s)]
 const n=(x,d=0)=>Number.isFinite(x)?x.toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:d}):'—'
 const cash=x=>n(x/1e6,2), pay=x=>x==null?'ไม่คืนทุน':n(x,2),esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;')
@@ -75,6 +76,7 @@ function settings(searchOnly=false){
  group('การเงินและเกณฑ์ผ่าน', '<p>Estimated Cost · ราคาฐานรวมบวกค่าเพิ่ม ระวังคิดซ้ำ ยังไม่มีใบเสนอราคา ค่าโครงและแรงงานปรับฤดูเริ่มที่ 0 รอกรอกส่วนเพิ่ม</p>'+fieldset(Object.fromEntries(Object.entries(config.fields).map(([k,v])=>[k,v[0]]))))+
  group('ฤดูและระบบติดตาม',fieldset({summerStart:'เริ่มร้อน MM-DD',rainStart:'เริ่มฝน MM-DD',winterStart:'เริ่มหนาว MM-DD',summerTilt:'เอียงร้อน °',rainTilt:'เอียงฝน °',winterTilt:'เอียงหนาว °',summerWeight:'น้ำหนักร้อน',rainWeight:'น้ำหนักฝน',winterWeight:'น้ำหนักหนาว',maxAngle:'ขีดจำกัดหมุน °',shared:'โต๊ะต่อมอเตอร์',windStow:'พักเมื่อลม m/s',stowAngle:'มุมพัก °',trackingAvailability:'พร้อมหมุน %',downtime:'ขัดข้องเพิ่มเติม %',motorWh:'Wh/มอเตอร์/วัน',auxKw:'โหลดเสริม kW'})+checks({backtrack:'Backtracking'}))+
  group('แสงและการสูญเสีย',fieldset({availability:'ระบบพร้อม %',curtailment:'จำกัดส่งออก %',albedo:'Albedo 0–1',bifaciality:'ตอบสนองด้านหลัง %',iam:'IAM b₀',soiling:'ฝุ่น %',mismatch:'Mismatch %',dcLoss:'สูญเสีย DC %',acLoss:'สูญเสีย AC %',inverterEfficiency:'ประสิทธิภาพอินเวอร์เตอร์ %',powerCoeff:'กำลัง %/°C'}))+'<p id="issue" class="bad"></p>'
+ explainFields()
  $('orientation').value=p.orientation
  $('settings').showModal();$('settings').scrollTop=0
 }
@@ -115,6 +117,7 @@ function render(){
  $('capacity').innerHTML=n(s.dc/1000,3)+' <span>MWp</span> <small> / '+n(s.ac)+' kW AC</small>'
  $('count').textContent=n(s.panels)+' แผง · '+s.tables+' โต๊ะ · '+s.rowCount+' แถว · ช่องว่าง '+n(s.clearGap,3)+' ม.'
  $('values').innerHTML=[['สุทธิปีแรก MWh',n(s.annual/1000,1)],['ลงทุน ล้านบาท',cash(s.capex)],['คืนทุน ปี',pay(s.payback)],['IRR %',n(s.irr,2)],['NPV ล้านบาท',cash(s.npv)],['LCOE บาท/kWh',n(s.lcoe,3)]].map(([l,v])=>'<div><small>'+l+'</small><b>'+v+'</b></div>').join('')
+ explainMetrics(data,objectives,q.weights,results,choice)
  $('chart').innerHTML=s.monthly.map((v,i)=>'<div title="'+n(v/1000,2)+' MWh" style="height:'+Math.max(0,100*v/Math.max(...s.monthly))+'%"><span>'+(i+1)+'</span></div>').join('')
  $('variants').replaceChildren()
  for(const d of [6,7,8]){
@@ -184,7 +187,7 @@ $('find').onclick=async()=>{
    if(obj.items){
     results=obj
     const k=['score','viable','npv'].find(k=>obj.winners[k]!=null)
-    $('goal').innerHTML='<option value="" disabled>เลือกเอง</option>'+options(Object.fromEntries(Object.entries(objectives).filter(([key])=>obj.winners[key]!=null)))
+    $('goal').innerHTML=goalOptions(objectives,obj.winners)
     $('goal').value=k;await select(obj.items[obj.winners[k]])
     if(obj.winners.score==null)status('ไม่มีแบบผ่านเกณฑ์ลงทุน · แสดง NPV สูงสุดเพื่อเปรียบเทียบ',true)
    }else{prog.max=obj.total;prog.value=obj.done;status(n(obj.done)+' / '+n(obj.total)+' แบบ · ผ่าน '+n(obj.valid))}
@@ -211,6 +214,8 @@ function compare(){
  $('compareBody').innerHTML='<p><b>กำลังดู '+tag(s)+'</b> · '+n(s.panels)+' แผง · '+n(s.dc,1)+' kWp · ช่องว่าง '+n(s.clearGap,3)+' ม.</p>'+
  (results?'<p>คะแนนเทียบในชุดที่ผ่านทางกายภาพ น้ำหนักไฟ / NPV / LCOE / ทุน / NPV ระมัดระวัง = '+q.weights.join(' / ')+' · เลือกแบบสมดุลและไฟคุ้มทุนเมื่อ NPV ≥ '+n(p.minNPV)+' บาท และ LCOE ≤ '+p.maxLCOE+' บาท/kWh ระบบหมุนต้องผ่านเกณฑ์ส่วนเพิ่มด้วย</p><p>ตัด '+n(results.rejected)+' แบบ · '+results.errors.map(([k,v])=>esc(k)+' ('+v+')').join(' · ')+'</p>':'<p>กด Find Optimal Layout เพื่อจัดอันดับผังและดู Pareto</p>')+
  table('เลือกดู|ระบบ · Pitch · มุม · โต๊ะ|ทิศ|แผง|MWh|ทุน ลบ.|NPV ลบ.|LCOE|คืนทุน ปี|IRR %|เกณฑ์',rows)
+ $('compareBody').insertAdjacentHTML('afterbegin','<button id="compareGuide" class="criteriaLink">อ่านเกณฑ์การเงินและคำศัพท์ของผังนี้ ⓘ</button>')
+ $('compareGuide').onclick=()=>$('criteria').click()
  for(const b of all('[data-id]'))b.onclick=()=>select(list[b.dataset.id])
  const r=choice?.decision
  if(r)$('compareBody').insertAdjacentHTML('beforeend','<p><b>'+(r.go?'GO':'NO-GO')+'</b> · '+r.reasons.join(' · ')+(base?' เทียบ '+tag(base)+' · ลงทุนเพิ่ม '+n(r.incrementalCapex)+' บาท ผลประโยชน์เพิ่ม '+n(r.incrementalBenefit)+' บาท/ปี คืนทุนส่วนเพิ่ม '+pay(r.incrementalPayback)+' ปี':'')+'</p>')

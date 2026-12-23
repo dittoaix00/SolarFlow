@@ -17,4 +17,32 @@ dialog{padding:0 20px 20px;width:min(1100px,96vw);max-height:90dvh}dialog .stick
 @media(max-width:850px){aside{padding:15px}#map{height:clamp(465px,66dvh,670px)}nav button{font-size:12px;padding:7px}nav select{font-size:12px;padding:5px}.badge{max-width:85px}dialog{padding:0 10px 12px}dialog h2{font-size:16px}.fields{grid-template-columns:1fr 1fr}header svg{width:24px}header{gap:4px}#title{font-size:19px}}
 @media(max-width:380px){header svg{display:none}.badge{font-size:10px}aside button{padding:7px;font-size:12px}}
 @media print{#controls,aside .row:not(:first-child),#reset,#pick,#status,#facts,#variants,header a{display:none}aside{overflow:visible}#values{gap:5px}}
+.guideLabel,#values small{display:flex;align-items:center;gap:3px;min-height:30px}
+.guideLabel label{font-size:13px;font-weight:650}
+.guideIcon{width:30px;height:30px;display:inline-grid;place-items:center;flex:none;padding:0;border:0;border-radius:50%;background:transparent;color:#126353}
+.guideIcon:hover,.guideIcon:focus-visible{background:#cce6dc;outline:2px solid #25705e}
+#goal{font-weight:650;color:#104f43}
+#guide{width:min(550px,95vw);line-height:1.62;overflow-wrap:anywhere}
+#guide .sticky{gap:6px}#guideClose{flex:none}
+#guideContent h3{font-size:15px;margin-top:16px}
+#guideContent .term{border-bottom:1px solid #dbe6df;padding:13px 10px}
+#guideContent .term h3{margin:0}
+#guideContent .term p{margin:5px 0 0}
+#guideContent .term small{display:inline-block;margin:4px 0;color:#406858}
+#guideContent .current,.guideTotal{background:#e6f2ec;border-radius:12px}
+.guideStar{color:#aa6907}
+.guideTotal{padding:14px 16px;margin:15px 0;color:#105446}
+.guideTotal b{display:block;font-size:clamp(20px,5vw,25px)}
+.guideLine{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid #e2eae4;padding:8px 0;font-size:13px}
+.guideLine strong{font-size:14px;letter-spacing:0;text-align:right;flex-shrink:0;max-width:60%}
+#guideContent .guideNote{background:#fff3d9;color:#684410;border-radius:10px;padding:10px 13px;margin:12px 0}
+@media print{.guideIcon{display:none}}
+.criteriaLink{display:block;width:100%;color:#0d5949;background:#eaf4ed;border:1px solid #bbdacf;margin:8px 0 12px;font-size:14px}
+.checkBadge{display:inline-block;background:#e1f2e6;color:#0c5641;padding:3px 8px;border-radius:8px;font-size:12px;margin-right:5px}
+.criteriaLink.warn,.checkBadge.warn{background:#fff0d6;color:#843904;border-color:#e7c7a4}
+#guideTabs{display:flex;gap:4px;margin-top:10px}
+#guideTabs button{flex:1;padding:7px 2px;font-size:13px}
+#guide .sticky{padding-bottom:10px}
+.fieldHint{display:block;font-weight:400;margin:5px 0;font-size:12px}
+@media print{.criteriaLink{display:none}}
 

@@ -19,7 +19,7 @@ async function api(){
  status('กำลังโหลดผลการศึกษา…')
  results=await (await fetch('./results.json')).json()
  p=results.defaults;q=results.q
- $('goal').innerHTML='<option value="" disabled>เลือกเอง</option>'+options(Object.fromEntries(Object.entries(objectives).filter(([k])=>results.winners[k]!=null)))
+ $('goal').innerHTML=goalOptions(objectives,results.winners)
  $('reset').onclick=()=>{$('goal').value='score';return select(results.items[results.winners.score])}
  await $('reset').onclick()
  mode(true)
