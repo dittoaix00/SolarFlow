@@ -1,7 +1,7 @@
 import {scene} from './optScene'
 import {plan} from './optPlan'
 import {graphs} from './optGraphs'
-import {goalOptions,explainMetrics,explainFields} from './guide'
+import {goalOptions,explainMetrics,explainFields,describeGoal,goalResult} from './guide'
 const $=id=>document.getElementById(id), all=s=>[...document.querySelectorAll(s)]
 const n=(x,d=0)=>Number.isFinite(x)?x.toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:d}):'—'
 const cash=x=>n(x/1e6,2), pay=x=>x==null?'ไม่คืนทุน':n(x,2),esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;')
@@ -131,10 +131,14 @@ function render(){
  if(results){
   $('pick').hidden=false
   const best=results.items[results.winners.annual],base=results.base
-  $('why').textContent=(choice?.score!=null?'คะแนน '+n(choice.score,1)+'/100 · ':'')+(choice?.eligible===false?'ไม่ผ่านเกณฑ์การเงิน · ':'')+
-   (choice?.decision?(choice.decision.go?'GO':'NO-GO · '+choice.decision.reasons.join(' · '))+' · ':'')+
-   'ไฟน้อยกว่าค่าสูงสุด '+n((best.annual-s.annual)/1000,1)+' MWh/ปี · เทียบแบบคงที่ NPV สูงสุด '+(base?'ต่าง '+cash(s.npv-base.npv)+' ล้านบาท':'ไม่มีฐาน')+
-   (s.kind==='seasonal'&&(!p.seasonalLabor||!p.seasonalStructure)?' · ตรวจค่าแรงและโครงปรับฤดูที่ยังเป็นศูนย์':'')+' · ดูเกณฑ์ในเปรียบเทียบ'
+  $('goalResult').textContent=goalResult($('goal').value,s,choice)
+  const notes=[],delta=best.annual-s.annual
+  if(choice?.eligible===false)notes.push('ไม่ผ่านเกณฑ์การเงิน')
+  if(choice?.decision&&!choice.decision.go)notes.push(...choice.decision.reasons)
+  if(delta>0.5)notes.push('ผลิตไฟน้อยกว่าแบบที่ให้ไฟสูงสุด '+n(delta)+' หน่วยในปีแรก')
+  if(base&&Math.abs(s.npv-base.npv)>0.5)notes.push('มูลค่าสุทธิ'+(s.npv>base.npv?'สูง':'ต่ำ')+'กว่าแบบคงที่ที่คุ้มที่สุด '+n(Math.abs(s.npv-base.npv))+' บาท')
+  if(s.kind==='seasonal'&&(!p.seasonalLabor||!p.seasonalStructure))notes.push('ตรวจค่าแรงและโครงปรับฤดูที่ยังเป็นศูนย์')
+  $('why').textContent=notes.join(' · ')
  }
  mode(show)
 }
@@ -160,6 +164,8 @@ function select(x){
  choice=x;Object.assign(p,param(x));sync()
  $('summary').close()
  $('goal').value=Object.keys(objectives).find(k=>results?.items[results.winners[k]]===x&&k===$('goal').value)||''
+ $('goalDescription').textContent=describeGoal($('goal').value)
+ $('goalResult').textContent=$('why').textContent=''
  return detail()
 }
 $('goal').onchange=()=>{
@@ -203,7 +209,7 @@ function compare(){
  const list=[],rows=[]
  function row(name,x){
   if(!x)return
-  let j=list.push(x)-1
+  let j=list.push({x,key:Object.keys(objectives).find(k=>objectives[k]===name)||''})-1
   rows.push(['<button data-id="'+j+'">'+name+'</button>',tag(x),x.motors?'หมุน':x.azimuth+'°',n(x.panels),n(x.annual/1000,1),cash(x.capex),cash(x.npv),n(x.lcoe,3),pay(x.payback),n(x.irr,2),x.decision?(x.decision.go?'GO':'NO-GO'):x.eligible===false?'ไม่ผ่าน':'—'])
  }
  baseline.forEach(x=>row('ฐาน '+x.pitch+' ม.',x))
@@ -216,7 +222,11 @@ function compare(){
  table('เลือกดู|ระบบ · Pitch · มุม · โต๊ะ|ทิศ|แผง|MWh|ทุน ลบ.|NPV ลบ.|LCOE|คืนทุน ปี|IRR %|เกณฑ์',rows)
  $('compareBody').insertAdjacentHTML('afterbegin','<button id="compareGuide" class="criteriaLink">อ่านเกณฑ์การเงินและคำศัพท์ของผังนี้ ⓘ</button>')
  $('compareGuide').onclick=()=>$('criteria').click()
- for(const b of all('[data-id]'))b.onclick=()=>select(list[b.dataset.id])
+ for(const b of all('[data-id]'))b.onclick=()=>{
+  const {x,key}=list[b.dataset.id]
+  $('goal').value=key
+  select(x)
+ }
  const r=choice?.decision
  if(r)$('compareBody').insertAdjacentHTML('beforeend','<p><b>'+(r.go?'GO':'NO-GO')+'</b> · '+r.reasons.join(' · ')+(base?' เทียบ '+tag(base)+' · ลงทุนเพิ่ม '+n(r.incrementalCapex)+' บาท ผลประโยชน์เพิ่ม '+n(r.incrementalBenefit)+' บาท/ปี คืนทุนส่วนเพิ่ม '+pay(r.incrementalPayback)+' ปี':'')+'</p>')
  graphs($('plots'),items.length?items:[...baseline,s],{...s,pareto:choice?.pareto},baseline)

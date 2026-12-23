@@ -22,6 +22,10 @@ dialog{padding:0 20px 20px;width:min(1100px,96vw);max-height:90dvh}dialog .stick
 .guideIcon{width:30px;height:30px;display:inline-grid;place-items:center;flex:none;padding:0;border:0;border-radius:50%;background:transparent;color:#126353}
 .guideIcon:hover,.guideIcon:focus-visible{background:#cce6dc;outline:2px solid #25705e}
 #goal{font-weight:650;color:#104f43}
+#goalDescription{margin:9px 0;color:#213f35;line-height:1.65;font-size:14px}
+#pick #goalResult{display:block;color:#0d5845;border-top:1px solid #c5dbd0;padding-top:9px;font-size:14px;letter-spacing:0}
+#pick #why{color:#445d54;line-height:1.6}
+#pick #goalResult:empty,#pick #why:empty{display:none}
 #guide{width:min(550px,95vw);line-height:1.62;overflow-wrap:anywhere}
 #guide .sticky{gap:6px}#guideClose{flex:none}
 #guideContent h3{font-size:15px;margin-top:16px}

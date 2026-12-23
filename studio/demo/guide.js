@@ -17,6 +17,25 @@ const descriptions={
  payback:'เลือกผังที่ได้เงินลงทุนเริ่มต้นกลับมาครบเร็วที่สุดจากเงินสดสุทธิสะสม เหมาะเมื่ออยากลดเวลาที่เงินจม ผลตอบแทนหลังคืนทุนอาจน้อยกว่าผังอื่น',
  conservative:'เลือกผังที่ผ่านเกณฑ์การเงินกรณีฐานและมี NPV สูงสุดเมื่อลองลดไฟก่อนหักโหลด 7% ลดราคาขาย 5% เพิ่มทุน 10% และเพิ่มอัตราค่าดูแล 10% เป็นการลองกรณีเสียเปรียบ'
 }
+export function describeGoal(key){
+ return descriptions[key]||'กำลังดูผังที่เลือกเองจากตัวอย่างหรือตารางเปรียบเทียบ เลือกเป้าหมายด้านบนเพื่อดูผังที่ได้อันดับแรกในด้านนั้น'
+}
+export function goalResult(key,s,choice){
+ const power='ผลิตไฟสุทธิปีแรก '+fmt(s.annual,0)+' หน่วย'
+ return ({
+  score:'คะแนนรวม '+fmt(choice?.score,1)+' จาก 100 คะแนน',
+  viable:power+' และผ่านเกณฑ์การเงิน',
+  annual:power,
+  density:'ปีแรกได้ไฟ '+fmt(s.density,0)+' หน่วยต่อไร่',
+  eff:'ลงทุนทุก 1 ล้านบาท ได้ไฟปีแรก '+fmt(s.eff,0)+' หน่วย',
+  capex:'ใช้เงินเริ่มต้น '+money(s.capex),
+  npv:'มูลค่าสุทธิในวันนี้ '+money(s.npv),
+  irr:'อัตราผลตอบแทน '+fmt(s.irr)+'% ต่อปี',
+  lcoe:'ต้นทุนเฉลี่ย '+fmt(s.lcoe,3)+' บาทต่อหน่วย',
+  payback:'ได้เงินลงทุนคืนครบใน '+fmt(s.payback)+' ปี',
+  conservative:'มูลค่าสุทธิในกรณีระมัดระวัง '+money(s.conservative)
+ })[key]||power
+}
 export function goalOptions(names,winners){
  return '<option value="" disabled>เลือกเอง</option>'+Object.entries(names).filter(([k])=>winners[k]!=null)
   .map(([k,v])=>'<option value="'+k+'">'+(k==='score'?'★ '+v+' · แนะนำ':v)+'</option>').join('')
