@@ -21,6 +21,10 @@ const {chromium}=require('playwright-core'),assert=require('node:assert/strict')
  await wait()
  if(live){
   await page.click('#bounds')
+  await page.locator('#f_cost').evaluate(e=>e.closest('details').open=true)
+  await page.click('#f_cost >> xpath=preceding-sibling::button[1]')
+  assert.match(await title(),/13,200/)
+  await close()
   for(const [k,v] of Object.entries({pitches0:6,pitches1:7,pitches2:1,tilts0:10,tilts1:10}))await page.locator('#'+k).evaluate((e,v)=>e.value=v,v)
   await page.locator('#f_cost').evaluate(e=>e.value=25)
   await page.click('#apply');await wait()
@@ -55,7 +59,10 @@ const {chromium}=require('playwright-core'),assert=require('node:assert/strict')
   await open(id);assert(!/NaN|undefined|Infinity/.test(await title()));await close()
  }
  await open('capexInfo')
- if(!live)assert((await title()).includes('72,336,000'))
+ if(!live){
+  assert((await title()).includes('72,336,000'))
+  assert((await title()).includes('5,480 แผง × 13,200 บาท/แผง'))
+ }
  await close()
  await open('paybackInfo')
  if(!live)assert((await title()).includes('6.16 ปี'))
@@ -65,8 +72,27 @@ const {chromium}=require('playwright-core'),assert=require('node:assert/strict')
  await open('criteria')
  if(!live){assert((await title()).includes('54.7 ปี'));assert.equal(await page.locator('#guide .checkBadge.warn').count(),2)}
  await close()
- await page.click('#compare');await page.click('#compareGuide');await page.waitForSelector('#guide[open]');await close();await page.click('#close')
- await open('capexInfo');if(!live){assert((await title()).includes('92,430,000'));assert((await title()).includes('มอเตอร์'))}
+ await open('revenueInfo')
+ if(!live){assert.match(await title(),/13,856,718.18/);assert.match(await title(),/2.50 บาทต่อหน่วย/)}
+ await close()
+ await page.click('#compare');await page.click('#compareGuide');await page.waitForSelector('#guide[open]');await close()
+ for(const selector of ['#compareBody [data-id] + button','#plots .guideIcon','#risk .caseMoney button','#risk .cashYear button','#lifeBill']){
+  if(selector.includes('cashYear'))await page.locator('#risk summary').filter({hasText:'กระแสเงินสดรายปี'}).click()
+  await page.locator(selector).first().click();await page.waitForSelector('#guide[open]')
+  assert(!/NaN|undefined|Infinity/.test(await title()))
+  if(selector.includes('caseMoney')){
+   assert.match(await title(),/2.25 บาทต่อหน่วย/)
+   for(const tab of await page.locator('#guideTabs button').all()){
+    await tab.click()
+    assert(!/NaN|undefined|Infinity/.test(await title()))
+   }
+  }
+  await close()
+ }
+ await page.click('#close')
+ await open('capexInfo');if(!live){
+   for(const t of ['92,430,000','711 ตัว × 10,000 บาท','7,110,000','5,688 แผง × 13,200 บาท/แผง','10,238,400','17,348,400'])assert((await title()).includes(t),t)
+ }
  await close();await open('paybackInfo');if(!live)assert((await title()).includes('7.55 ปี'))
  await close()
  if(live){

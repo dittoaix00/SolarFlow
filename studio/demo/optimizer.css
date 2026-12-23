@@ -48,5 +48,26 @@ dialog{padding:0 20px 20px;width:min(1100px,96vw);max-height:90dvh}dialog .stick
 #guideTabs button{flex:1;padding:7px 2px;font-size:13px}
 #guide .sticky{padding-bottom:10px}
 .fieldHint{display:block;font-weight:400;margin:5px 0;font-size:12px}
+.billRow{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:10px 0;border-bottom:1px solid #dfe9e3;font-size:14px}
+.billRow small{display:block;line-height:1.5;margin:3px 0;color:#4a655b}
+.billRow b{text-align:right;flex:none;max-width:48%;font-size:14px}
+.billCalc{display:grid;gap:4px;padding:16px;background:#e7f3ec;border-radius:12px}
+.billCalc strong{font-size:20px;border-top:1px solid #c2dace;padding-top:7px;color:#125744;letter-spacing:0}
+.billNote{font-size:13px;color:#4a655b}
+#guideTabs.financial{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+#guideTabs.financial button{font-size:12px;line-height:1.4}
+#guideTabs.financial button:nth-child(4){grid-column:1/3;grid-row:2}
+#guideTabs.financial button:last-child{grid-column:3/5}
+#values>div{cursor:pointer;min-width:0}
+#values>div:hover b{color:#126553;text-decoration:underline}
+#values small{font-size:12px;line-height:1.35}
+#values b{overflow-wrap:anywhere}
+#billLink{margin-bottom:6px}
+#criteria{margin-top:0}
+.guideIcon{vertical-align:middle;font-size:17px;line-height:1}
+#settings .guideIcon,#controls .guideIcon{height:22px;width:24px;font-size:15px}
+#summary .guideIcon{background:#edf5ef;margin:0 4px}
+#risk .caseMoney{display:inline-flex;align-items:center;gap:5px}
+@media(max-width:450px){.billRow{font-size:13px}.billRow b{font-size:13px}#values b{font-size:17px}#guideTabs.financial button{font-size:11px}}
 @media print{.criteriaLink{display:none}}
 

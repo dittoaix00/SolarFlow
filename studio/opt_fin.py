@@ -154,7 +154,7 @@ def finance(p,s,detail=False):
         out['conservative'] = _case(*args,npv_only=True,**list(CASES.values())[1])
         return out
     def scenario(name,options):
-        return dict(name=name,**_case(*args,**options))
+        return dict(name=name,adjustments=options,**_case(*args,ledger=True,**options))
     out['risk'] = [scenario(k,t) for k,t in CASES.items()]
     out['conservative'] = out['risk'][1]['npv']
     gross = s['annual']+s.get('motor',0)+s.get('aux',0)

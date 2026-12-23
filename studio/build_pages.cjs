@@ -7,8 +7,8 @@ const frontend=cut('const group=', 'function settings(')+cut('import {scene}',"$
 function identity(x){
  return ['kind','pitch','tilt','azimuth','rows','cols'].map(k=>k==='kind'?x[k]:Number.isInteger(x[k])?x[k].toFixed(1):x[k]).join('_')
 }
-async function api(){
- const file=results.files[identity(p)]
+async function api(path,{p:target}){
+ const file=results.files[identity(target)]
  if(!file)throw Error('ไม่มีข้อมูลผังนี้')
  const response=await fetch('./'+file)
  if(!response.ok)throw Error('โหลดผังไม่สำเร็จ')

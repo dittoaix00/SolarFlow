@@ -1,3 +1,4 @@
+import {capital,energy,yearCash,lifetime,inputMoney} from './money'
 const $=id=>document.getElementById(id)
 const fmt=(x,d=2)=>x==null?'—':x.toLocaleString('en-US',{maximumFractionDigits:d})
 const money=x=>fmt(x)+' บาท'
@@ -51,25 +52,6 @@ function dictionary(names,weights,winners,p){
  '</h3><p>'+descriptions[k]+'</p>'+(k==='score'?'<small>น้ำหนักรอบนี้ · '+mix+'</small>':'')+'</section>').join('')+
  note('เกณฑ์การเงินรอบนี้ใช้ NPV อย่างน้อย '+money(p.minNPV)+' และต้นทุนต่อหน่วยไม่เกิน '+fmt(p.maxLCOE)+' บาท ระบบหมุนต้องผ่านเกณฑ์เทียบกับแบบคงที่ด้วย ดาวช่วยเลือกเป้าหมายสำหรับสำรวจผังเท่านั้น')
 }
-function capital(p,s){
- const watts=s.dc*1000
- const rates=[['ราคาฐานรวม',p.cost],['ค่าแผงเพิ่ม',p.panelCost],['ค่าโครงเพิ่ม',p.mountCost],['อินเวอร์เตอร์เพิ่ม',p.inverterCost],['ติดตั้งเพิ่ม',p.installCost]]
- if(s.motors)rates.push(['โครงติดตาม',p.trackerCost])
- if(s.kind==='seasonal')rates.push(['โครงปรับฤดู',p.seasonalStructure])
- const rate=rates.reduce((sum,[,x])=>sum+(x||0),0)
- const other=[['มอเตอร์ '+fmt(s.motors)+' ตัว × '+fmt(p.motorCost)+' บาท',s.motors*p.motorCost],['เชื่อมระบบ',p.gridCost],['ที่ดิน',p.landCost],['งานโยธา',p.civilFixed],['ระบบไฟฟ้า',p.electricalCost]]
- const subtotal=watts*rate+other.reduce((sum,[,x])=>sum+x,0)
- return result('เงินลงทุนเริ่มต้นโดยประมาณ (CAPEX)',money(s.capex))+
- '<h3>1. หากำลังติดตั้ง</h3>'+line(fmt(s.panels)+' แผง × '+fmt(p.wp)+' Wp',fmt(watts)+' Wp')+
- '<h3>2. คูณราคาต่อวัตต์</h3>'+rates.filter(([,x])=>x).map(([l,x])=>line(l,fmt(x,5)+' บาท/Wp')).join('')+
- line(fmt(watts)+' Wp × '+fmt(rate,5)+' บาท/Wp',money(watts*rate))+
- '<h3>3. บวกค่าใช้จ่ายเฉพาะโครงการ</h3>'+
- (other.some(([,x])=>x)?other.filter(([,x])=>x).map(([l,x])=>line(l,money(x))).join(''):'<p>ไม่มีการบวกต้นทุนก้อนอื่นเพิ่มในผังนี้</p>')+
- line('ค่าจัดหาเงิน '+fmt(p.financePct)+'% ของ '+money(subtotal),money(subtotal*p.financePct/100))+
- line('รวมเงินลงทุน',money(s.capex))+
- note('Wp คือกำลังตามป้ายของแผง ราคาฐานและค่าเพิ่มเป็นสมมติฐาน ระวังบวกซ้ำกับรายการที่รวมในราคาฐานแล้ว ค่าดูแลรายปีและค่าเปลี่ยนอุปกรณ์จะหักในปีที่จ่าย')+
- (s.kind==='seasonal'&&(!p.seasonalStructure||!p.seasonalLabor)?note('แบบปรับฤดูนี้ยังตั้ง'+[!p.seasonalStructure?'ค่าโครงเพิ่ม':'',!p.seasonalLabor?'ค่าแรงปรับมุม':''].filter(Boolean).join('และ')+'ไว้ที่ 0 บาท'):'')
-}
 function recovery(p,s){
  const first=s.ledger[0]
  let balance=-s.capex, hit
@@ -83,42 +65,36 @@ function recovery(p,s){
  const paid=s.payback!=null&&hit
  return result('ระยะคืนทุนทั้งโครงการ',paid?s.payback.toFixed(2)+' ปี':'ไม่คืนทุนใน '+p.lifetime+' ปี')+
  '<p>เริ่มจากเงินลงทุน '+money(s.capex)+' แล้วสะสมเงินสดสุทธิทีละปีจนได้เงินก้อนแรกกลับมาครบ วิธีนี้ยังไม่คิดลดมูลค่าเงินตามเวลา</p>'+
- '<h3>ปีแรกเหลือเงินเท่าไร</h3>'+
- line(fmt(first.energy)+' หน่วย × '+fmt(p.price,5)+' บาท/หน่วย',money(first.revenue))+
- line('หักค่าดูแล '+fmt(p.opexPct)+'% ของเงินลงทุน',money(s.capex*p.opexPct/100))+
- (s.kind==='seasonal'?line('หักค่าแรงปรับมุม',money(p.seasonalLabor)):'')+
- line('หักค่าเปลี่ยนอุปกรณ์และภาษี',money(first.replacement+first.tax))+
- line('เงินสดสุทธิปีแรก',money(first.cash))+
+ '<h3>ปีแรกเหลือเงินเท่าไร</h3>'+yearCash(p,s,first)+
  '<h3>นับปีคืนทุนอย่างไร</h3>'+
  (paid?'<p>เมื่อครบ '+(hit.year-1)+' ปี ยังขาดอีก '+money(hit.due)+' ปีที่ '+hit.year+' มีเงินสดสุทธิ '+money(hit.cash)+' จึงใช้เพียงบางส่วนของปีนั้น</p>'+
  note((hit.year-1)+' + ('+fmt(hit.due)+' ÷ '+fmt(hit.cash)+') ≈ '+s.payback.toFixed(2)+' ปี'):
  '<p>เงินสดสะสมยังไม่ถึงเงินลงทุนภายในอายุโครงการ เมื่อจบปีที่ '+p.lifetime+' ยังขาด '+money(-balance)+'</p>')+
- '<p>แต่ละปีไฟที่ผลิตก่อนหักโหลดลดลง '+fmt(p.degradation)+'% และบางปีมีค่าเปลี่ยนอุปกรณ์ จึงใช้กระแสเงินสดของแต่ละปีจริงตามแบบจำลอง</p>'+
+ '<p>แต่ละปีไฟที่ผลิตก่อนหักโหลดลดลง '+fmt(s.degradation??p.degradation)+'% และบางปีมีค่าเปลี่ยนอุปกรณ์ จึงใช้กระแสเงินสดของแต่ละปีจริงตามแบบจำลอง</p>'+
  '<details><summary>เงินสดสะสมรายปี (บาท)</summary><div class="scroll"><table><thead><tr><th>ปี</th><th>สุทธิปีนั้น</th><th>หลังหักทุน</th></tr></thead><tbody>'+rows+'</tbody></table></div></details>'+
  line('คืนทุนแบบคิดลด '+fmt(p.discount)+'%',s.discountedPayback==null?'ไม่คืนทุนในโครงการ':s.discountedPayback.toFixed(2)+' ปี')
 }
-function energy(p,s){
- return result('ไฟสุทธิปีแรก',fmt(s.annual/1000,1)+' MWh')+
- '<p>หนึ่งหน่วยบนบิลค่าไฟเท่ากับ 1 kWh ส่วน 1 MWh เท่ากับ 1,000 หน่วย</p>'+
- line('ผลิตได้หลังหักการสูญเสียจากแสง เงา ความร้อน และระบบไฟ',fmt(s.gross)+' หน่วย')+
- line('หักไฟขับมอเตอร์',fmt(s.motor)+' หน่วย')+line('หักไฟเลี้ยงอุปกรณ์อื่น',fmt(s.aux)+' หน่วย')+
- line('เหลือไฟสุทธิ',fmt(s.annual)+' หน่วย')+
- note('รวมไฟจากการจำลอง '+fmt(s.hourly.length)+' ชั่วโมง ถ้าขายได้หน่วยละ '+fmt(p.price)+' บาท จะมีรายได้ปีแรก '+money(s.revenue)+' ก่อนหักค่าใช้จ่าย')
-}
 const discounted=(p,s,get)=>s.ledger.reduce((sum,y)=>sum+get(y)/(1+p.discount/100)**y.year,0)
+function discountTable(p,s,rate=p.discount){
+ return '<details><summary>ดูวิธีคิดทีละปี</summary><p>นำเงินสดแต่ละปีหารด้วย (1 + '+fmt(rate,4)+' ÷ 100) ยกกำลังจำนวนปีที่รอรับเงิน เช่น ปีที่ 2 ให้หารสองครั้ง</p><div class="scroll"><table><thead><tr><th>ปี</th><th>เงินสด (บาท)</th><th>มูลค่าวันนี้ (บาท)</th></tr></thead><tbody>'+
+ s.ledger.map(y=>'<tr><td>'+y.year+'</td><td>'+fmt(y.cash)+'</td><td>'+fmt(y.cash/(1+rate/100)**y.year)+'</td></tr>').join('')+'</tbody></table></div></details>'
+}
 function valueToday(p,s){
  return result('มูลค่าสุทธิวัดเป็นเงินวันนี้ (NPV)',money(s.npv))+
  '<p>สมมติว่าต้องตัดสินใจวันนี้ เราจะเหลือเงินเท่าไรหลังจ่ายค่าลงทุนและค่าใช้จ่ายทั้งหมด เมื่อแปลงเงินในอนาคตมาเป็นมูลค่าวันนี้แล้ว</p>'+
  note('ที่อัตราคิดลด '+fmt(p.discount)+'% เงิน 100 บาทที่จะรับในอีก 1 ปี มีค่าเทียบเท่า '+money(100/(1+p.discount/100))+' ในวันนี้')+
+ line('รายได้ขายไฟหลังคิดลด',money(discounted(p,s,y=>y.revenue)))+
+ line('หักค่าดูแล ค่าเปลี่ยนอุปกรณ์ และภาษีหลังคิดลด',money(discounted(p,s,y=>y.opex+y.replacement+y.tax)))+
  line('รวมเงินสดสุทธิ '+p.lifetime+' ปีหลังคิดลด',money(discounted(p,s,y=>y.cash)))+
  line('หักเงินลงทุนเริ่มต้น',money(s.capex))+line('เหลือมูลค่าสุทธิ',money(s.npv))+
- '<p>ค่าบวกหมายถึงแบบจำลองให้ผลตอบแทนเกินอัตราคิดลดที่ตั้งไว้ ค่าศูนย์คือพอดี และค่าลบคือต่ำกว่าอัตรานั้น</p>'
+ '<p>ค่าบวกหมายถึงแบบจำลองให้ผลตอบแทนเกินอัตราคิดลดที่ตั้งไว้ ค่าศูนย์คือพอดี และค่าลบคือต่ำกว่าอัตรานั้น</p>'+discountTable(p,s)
 }
 function rateOfReturn(p,s){
  return result('อัตราผลตอบแทนของโครงการ (IRR)',s.irr==null?'ไม่มีค่าเดียวที่สรุปได้':fmt(s.irr)+'% ต่อปี')+
  '<p>ใช้ตอบว่าเงินลงทุนก้อนแรกกับเงินที่ทยอยได้คืนตลอดโครงการ ให้ผลตอบแทนเฉลี่ยในรูปอัตราต่อปีเท่าไร โดยคำนึงว่าเงินแต่ละก้อนได้รับเมื่อไร</p>'+
  line('จ่ายตอนเริ่ม',money(s.capex))+line('เงินสดสุทธิปีแรก',money(s.cash))+
  '<p>ระบบลองหาอัตราคิดลดที่ทำให้เงินสดสุทธิ '+p.lifetime+' ปีรวมกันในมูลค่าวันนี้พอดีกับเงินที่ลงทุน หรือ NPV เท่ากับศูนย์</p>'+
+ (s.irr==null?'':line('เงินสดทุกปีเมื่อคิดลดที่ '+fmt(s.irr,4)+'%',money(s.ledger.reduce((sum,y)=>sum+y.cash/(1+s.irr/100)**y.year,0)))+discountTable(p,s,s.irr))+
  note(s.irr==null?'กระแสเงินสดชุดนี้อาจไม่มีคำตอบหรือมีหลายอัตรา ให้ดู NPV และกระแสเงินสดรายปีประกอบ':'เทียบกับอัตราคิดลดที่ตั้งไว้ '+fmt(p.discount)+'% ต่อปี ตัวเลข IRR ไม่ได้หมายความว่าจะได้รับเงินเท่ากันทุกปี')
 }
 function unitCost(p,s){
@@ -126,9 +102,9 @@ function unitCost(p,s){
  const units=discounted(p,s,y=>y.energy)
  return result('ต้นทุนไฟเฉลี่ยตลอดโครงการ (LCOE)',s.lcoe==null?'คำนวณไม่ได้':fmt(s.lcoe,3)+' บาท/หน่วย')+
  '<p>ถ้าเฉลี่ยค่าใช้จ่ายตลอด '+p.lifetime+' ปีลงในไฟทุกหน่วยที่ผลิตได้ ไฟหนึ่งหน่วยจะมีต้นทุนเท่าไร</p>'+
- line('เงินลงทุนเริ่มต้น',money(s.capex))+line('บวกค่าดูแลและเปลี่ยนอุปกรณ์หลังคิดลด',money(costs))+
+ line('เงินลงทุนเริ่มต้น',money(s.capex))+line('บวกค่าดูแลหลังคิดลด',money(discounted(p,s,y=>y.opex)))+line('บวกค่าเปลี่ยนอุปกรณ์หลังคิดลด',money(discounted(p,s,y=>y.replacement)))+
  line('ต้นทุนรวม',money(s.capex+costs))+line('หารด้วยไฟสุทธิหลังคิดลด',fmt(units)+' หน่วย')+
- note('คิดลดทั้งค่าใช้จ่ายและไฟในอนาคตปีละ '+fmt(p.discount)+'% ใช้เปรียบเทียบกับราคาขาย '+fmt(p.price)+' บาท/หน่วย ต้นทุนนี้ไม่รวมภาษีเงินสด จึงควรดู NPV ประกอบ')
+ note('คิดลดทั้งค่าใช้จ่ายและไฟในอนาคตปีละ '+fmt(p.discount)+'% ใช้เปรียบเทียบกับราคาขาย '+fmt(p.price*(s.adjustments?.tariff??1),4)+' บาท/หน่วย ต้นทุนนี้ไม่รวมภาษีเงินสด จึงควรดู NPV ประกอบ')
 }
 function financialCheck(p,s,results,choice){
  const base=results?.base,d=choice?.decision
@@ -142,7 +118,7 @@ function financialCheck(p,s,results,choice){
     const limit=Math.min(p.maxPayback,p.lifetime)
     add('มูลค่าสุทธิต้องดีกว่าแบบคงที่',s.npv>base.npv,'แบบคงที่เหลือ '+money(base.npv)+' ผังหมุนนี้'+(s.npv>base.npv?'มากกว่า ':s.npv<base.npv?'น้อยกว่า ':'เท่ากัน ต่าง ')+money(Math.abs(s.npv-base.npv)))
     add('ได้ไฟเพิ่มต่อไร่',d.gain!=null&&d.gain>=p.minGain,'ต้องเพิ่มอย่างน้อย '+fmt(p.minGain)+'% เทียบกับแบบคงที่ในแปลงเดียวกัน ผังนี้'+(d.gain<0?'ลดลง ':'เพิ่มขึ้น ')+fmt(Math.abs(d.gain))+'%')
-    add('คืนเฉพาะเงินที่จ่ายเพิ่มให้ระบบหมุน',d.incrementalPayback!=null&&d.incrementalPayback<=limit,
+   add('คืนเฉพาะเงินที่จ่ายเพิ่มให้ระบบหมุน',d.incrementalPayback!=null&&d.incrementalPayback<=limit,
       'ตั้งไว้ไม่เกิน '+fmt(limit)+' ปี ส่วนต่างเงินลงทุน '+money(d.incrementalCapex)+' รายได้ที่เพิ่มหลังหักค่าดูแลส่วนเพิ่มปีละ '+money(d.incrementalBenefit)+' '+
       (d.incrementalPayback==null?'ผลประโยชน์ส่วนเพิ่มไม่เป็นบวก จึงไม่คืนทุนส่วนนี้':'คิดเป็น '+money(Math.max(0,d.incrementalCapex))+' ÷ '+money(d.incrementalBenefit)+' ต่อปี ≈ '+fmt(d.incrementalPayback)+' ปี')+' ส่วนนี้แยกจากเวลาคืนทุนของทั้งโครงการ')
    }
@@ -150,7 +126,11 @@ function financialCheck(p,s,results,choice){
  const verdict=rules.some(r=>r.test===false)?'ไม่ผ่าน':rules.some(r=>r.test==null)?'รอข้อมูล':'ผ่าน'
  const rows=rules.map(({title,test,why})=>'<section class="term"><h3><span class="checkBadge '+(test?'ok':'warn')+'">'+(test==null?'รอข้อมูล':test?'ผ่าน':'ไม่ผ่าน')+'</span> '+title+'</h3><p>'+why+'</p></section>').join('')
  return {verdict,html:note('ผลของผังนี้ · '+verdict+' — ต้องผ่านทุกข้อจึงจะเข้าเกณฑ์ “สมดุล” และ “ไฟสูงสุดที่ผ่านเกณฑ์การเงิน” เกณฑ์เหล่านี้เป็นค่าที่ตั้งในโปรแกรม ใช้คัดกรองเบื้องต้น')+
- rows+(s.motors&&base?note('ตัวเทียบคือผังคงที่ที่เหลือเงินหลังคิดลดมากที่สุดในชุดค้นหานี้ ระยะแถว '+fmt(base.pitch)+' ม. เอียง '+fmt(base.tilt)+'° กำลัง '+fmt(base.dc??base.panels*p.wp/1000)+' kWp'):'')+
+ rows+(s.motors&&base&&d?'<h3>เงินที่จ่ายเพิ่มให้ระบบหมุน</h3>'+
+ line('ลงทุนแบบหมุน',money(s.capex))+line('หักทุนแบบคงที่',money(base.capex))+line('ส่วนต่างที่ลงทุน',money(d.incrementalCapex))+
+ line('รายได้เพิ่มจากไฟที่ขายปีแรก '+fmt(s.annual-base.annual)+' หน่วย × '+fmt(p.price)+' บาท',money((s.annual-base.annual)*p.price))+
+ line('ส่วนต่างค่าดูแลต่อปี',money((s.annual-base.annual)*p.price-d.incrementalBenefit))+line('เหลือเพิ่มสุทธิต่อปี',money(d.incrementalBenefit))+
+ note('ตัวเทียบคือผังคงที่ที่เหลือเงินหลังคิดลดมากที่สุดในชุดค้นหานี้ ระยะแถว '+fmt(base.pitch)+' ม. เอียง '+fmt(base.tilt)+'° กำลัง '+fmt(base.dc??base.panels*p.wp/1000)+' kWp'):'')+
  '<p>ระยะคืนทุนทั้งโครงการและอัตราผลตอบแทนใช้เปรียบเทียบได้ แต่ไม่ได้เป็นเงื่อนไขตัดผังออกโดยตรง</p>'}
 }
 const terms=[
@@ -183,6 +163,7 @@ function openGuide(title,html,tabs={},current=''){
  $('guideTitle').textContent=title
  $('guideContent').innerHTML=html
  const menu=$('guideTabs')
+ menu.classList.toggle('financial',Object.keys(tabs).length>3)
  menu.replaceChildren()
  for(const [k,[label,heading,content]] of Object.entries(tabs)){
   const button=document.createElement('button')
@@ -203,23 +184,91 @@ export function explainMetrics({p,s},names,weights,results,choice){
   words:['คำศัพท์','คำศัพท์ใน SolarFlow',glossary]
  }
  if(!results)delete tabs.goals
+ const action=$('billLink')
+ action.onclick=()=>showBill({p,s},fmt(s.panels)+' แผง · พื้นที่ '+fmt(s.rai)+' ไร่')
  const show=k=>openGuide(tabs[k][1],tabs[k][2](),tabs,k)
  $('book').onclick=()=>show('goals')
  $('criteria').textContent='เกณฑ์การเงิน · '+check.verdict+'   ⓘ'
  $('criteria').classList.toggle('warn',check.verdict!=='ผ่าน')
  $('criteria').onclick=()=>show('rules')
  const labels=$('values').querySelectorAll('small')
- const metrics=[['energyInfo','ผลิตไฟได้เท่าไร',energy],['capexInfo','เงินลงทุนมาจากไหน',capital],['paybackInfo','ระยะคืนทุนคิดอย่างไร',recovery],['irrInfo','ผลตอบแทนต่อปีคิดอย่างไร',rateOfReturn],['npvInfo','ลงทุนแล้วเหลือเงินเท่าไร',valueToday],['lcoeInfo','ไฟหนึ่งหน่วยต้นทุนเท่าไร',unitCost]]
+ const metrics=[['energyInfo','ขายไฟได้เงินเท่าไร',energy],['capexInfo','แจกแจงเงินลงทุน',capital],['paybackInfo','ระยะคืนทุนคิดอย่างไร',recovery],['irrInfo','ผลตอบแทนต่อปีคิดอย่างไร',rateOfReturn],['npvInfo','ลงทุนแล้วเหลือเงินเท่าไร',valueToday],['lcoeInfo','ไฟหนึ่งหน่วยต้นทุนเท่าไร',unitCost],['revenueInfo','ขายไฟได้เงินเท่าไร',energy],['cashInfo','หักค่าใช้จ่ายแล้วเหลือเท่าไร',energy]]
  metrics.forEach(([id,title,content],i)=>{
   const btn=document.createElement('button')
   btn.id=id;btn.className='guideIcon';btn.type='button';btn.title=title
   btn.setAttribute('aria-label',title);btn.setAttribute('aria-haspopup','dialog')
   btn.innerHTML='<svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="8.4"/><path d="M10 9v5M10 6v.3"/></svg>'
   btn.onclick=()=>openGuide(title,content(p,s),tabs)
+  labels[i].parentElement.onclick=e=>{if(!e.target.closest('button'))btn.click()}
   labels[i].append(btn)
  })
 }
-export function explainFields(){
+function info(label,fn){
+ const b=document.createElement('button')
+ b.type='button';b.className='guideIcon';b.title=label
+ b.setAttribute('aria-label',label);b.setAttribute('aria-haspopup','dialog')
+ b.textContent='ⓘ'
+ b.onclick=e=>{e.preventDefault();e.stopPropagation();fn(b)}
+ return b
+}
+const escTitle=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;')
+function financeTabs(p,s,caption){
+ const options={
+  bill:['ลงทุน',capital],income:['ขายไฟ',energy],refund:['คืนทุน',recovery],net:['ตลอดโครงการ',lifetime],
+  today:['NPV',valueToday],ret:['IRR',rateOfReturn],unit:['LCOE',unitCost]
+ }
+ return Object.fromEntries(Object.entries(options).map(([key,[label,fn]])=>[key,[label,'แจกแจงการเงิน',()=>note(escTitle(caption))+fn(p,s)]]))
+}
+export function showBill({p,s},caption,key='bill'){
+ const tabs=financeTabs(p,s,caption)
+ openGuide(tabs[key][1],tabs[key][2](),tabs,key)
+}
+export function explainBudget(read){
+ const budget=$('budget')
+ budget.before(info('งบประมาณจำกัดจำนวนแผงอย่างไร',()=>{
+  const data=read()
+  openGuide('งบประมาณทั้งโครงการ','<p>ใส่งบสูงสุดเป็นบาท ใส่ 0 เมื่อต้องการใช้พื้นที่ได้เต็มที่ ระบบลดจำนวนโต๊ะทั้งชุดจนเงินลงทุนรวมไม่เกินงบ จึงอาจมีเงินเหลือ</p>'+ (data?
+   line('งบที่กรอก',+budget.value?money(+budget.value):'ไม่จำกัด')+line('เงินลงทุนผังล่าสุด',money(data.s.capex))+
+   (+budget.value?line('ส่วนต่างจากงบ',money(+budget.value-data.s.capex)):'')+capital(data.p,data.s):''))
+ }))
+}
+export function compareMoney({p,s},list,lookup){
+ for(const button of document.querySelectorAll('#compareBody [data-id]')){
+  const {x}=list[button.dataset.id]
+  const title=button.textContent
+  button.after(info('แจกแจงเงิน · '+title,async b=>{
+   b.disabled=true
+   try{
+    const d=await lookup(x)
+    showBill(d,title+' · '+fmt(d.s.panels)+' แผง · ระยะแถว '+fmt(d.s.pitch)+' ม.')
+   }catch(e){openGuide('เปิดรายละเอียดไม่ได้',note(escTitle(e.message)))}
+   finally{b.disabled=false}
+  }))
+ }
+ for(const heading of document.querySelectorAll('#plots .sfplot>b')){
+  const text=heading.textContent
+  if(!/ทุน|NPV|LCOE/.test(text))continue
+  const key=text.includes('LCOE')?'unit':text.includes('NPV')?'today':'bill'
+  heading.append(info('ดูที่มาตัวเลขของจุดสีส้ม',()=>showBill({p,s},'จุดสีส้มคือผังที่กำลังดู · '+text,key)))
+ }
+ for(const [i,x] of [...s.risk,...s.sensitivity].entries()){
+  const cell=document.querySelectorAll('#risk .caseMoney')[i]
+  if(!cell)continue
+  cell.prepend(info('แจกแจงเงิน · '+cell.textContent,()=>{
+   const a=x.adjustments||{}
+   const scenario={...s,...x,degradation:p.degradation+(a.fade||0)}
+   const head=cell.lastChild.textContent+' · เทียบกับผังเดิม รายได้ปีแรกต่าง '+money(x.revenue-s.revenue)+' เงินลงทุนต่าง '+money(x.capex-s.capex)
+   showBill({p,s:scenario},head,'income')
+  }))
+ }
+ for(const [i,cell] of [...document.querySelectorAll('#risk .cashYear')].entries()){
+  const y=s.ledger[i]
+  cell.prepend(info('แจกแจงเงินปีที่ '+y.year,()=>openGuide('ปีที่ '+y.year+' รับและจ่ายเท่าไร',yearCash(p,s,y)+note('ไฟก่อนหักไฟใช้เองลดลงปีละ '+fmt(p.degradation)+'% คำนวณรายได้จากไฟที่เหลือหลังหักไฟใช้เองแล้ว'))))
+ }
+ $('lifeBill').onclick=()=>showBill({p,s},'ผังที่กำลังดู · '+fmt(s.panels)+' แผง','net')
+}
+
+export function explainFields(data,fields){
  const help={
  cost:'ราคาเหมารวมต่อวัตต์ ถ้าแยกราคาครบทุกส่วนแล้วให้ตั้งเป็น 0 เพื่อไม่ให้บวกซ้ำ',
  panelCost:'บวกเฉพาะค่าแผงที่ยังไม่รวมในราคาเหมา',mountCost:'ค่าโครงยึดแผงเพิ่มเติมต่อวัตต์',inverterCost:'ค่าเครื่องแปลงไฟตรงเป็นไฟสลับเพิ่มเติมต่อวัตต์',installCost:'ค่าแรงและติดตั้งเพิ่มต่อวัตต์',
@@ -242,5 +291,14 @@ export function explainFields(){
   hint.textContent=text;hint.className='fieldHint';hint.id='hint_'+key
   field.setAttribute('aria-describedby',hint.id)
   field.after(hint)
+  if(fields[key]){
+   field.before(info('วิธีคิด '+fields[key][0],()=>{
+    const v=field.valueAsNumber
+    const sample=data&&Number.isFinite(v)?inputMoney(key,data.p,data.s,v):''
+    openGuide('วิธีคิดค่าใช้จ่ายและผลตอบแทน','<h3>'+fields[key][0]+'</h3><p>'+text+'</p>'+
+      (sample?note('ลองเปลี่ยนเฉพาะค่านี้โดยอิงจำนวนแผงและข้อมูลจากผังล่าสุด')+sample:'')+
+      '<p>กด “ใช้ค่า” เพื่อคำนวณผลใหม่จากทุกช่องที่แก้พร้อมกัน</p>')
+   }))
+  }
  }
 }
