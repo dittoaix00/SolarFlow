@@ -71,3 +71,22 @@ dialog{padding:0 20px 20px;width:min(1100px,96vw);max-height:90dvh}dialog .stick
 @media(max-width:450px){.billRow{font-size:13px}.billRow b{font-size:13px}#values b{font-size:17px}#guideTabs.financial button{font-size:11px}}
 @media print{.criteriaLink{display:none}}
 
+#editCosts{width:100%;margin:10px 0 4px}
+#costEditor{width:min(610px,96vw);padding-bottom:0;scroll-padding:75px 0 155px}
+#costEditor fieldset{border:none;min-width:0;margin:0;padding:8px 0 20px}
+#costEditor small{display:block;line-height:1.55;color:#45635a;font-size:13px}
+.costRow{border-bottom:1px solid #d7e6df;padding:14px 0}
+.costName{margin-bottom:8px}
+#costEditor .deleteCost{color:#a53726;background:#fff4f0;padding:4px 12px}
+.costCalc{display:grid;grid-template-columns:minmax(0,.8fr) 12px minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:end}
+.costCalc span{padding-bottom:8px}
+.costCalc label{font-size:13px;color:#416056}
+#costEditor input{font-size:16px}
+.lineTotal{text-align:right;color:#145e48;padding-bottom:8px;overflow-wrap:anywhere}
+.costAdd{margin-top:16px}
+.costAdd button,.costName button{flex:none}
+.costFooter{position:sticky;bottom:0;background:#f1faf6;border-top:1px solid #bee0d0;padding:12px;margin:0 -10px}
+#previewTotal{color:#105446;font-size:20px;font-weight:700}
+#costError{color:#904214;margin-bottom:0}
+#costError:empty{display:none}
+@media(max-width:520px){.costCalc{grid-template-columns:1fr 12px 1.3fr}.lineTotal{grid-column:1/-1;padding:0}.costFooter .row{flex-wrap:wrap;gap:5px}#previewTotal{font-size:16px}#saveCosts{padding:8px;font-size:13px}}

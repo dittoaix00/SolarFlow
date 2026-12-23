@@ -8,6 +8,13 @@ S = dict(dc=1,annual=1000,seasonal=[300,500,200],motors=0,motor=0,aux=0)
 
 
 class Finance(unittest.TestCase):
+    def test_custom_costs(self):
+        p=dict(cost=10,financePct=5,extraCosts=[dict(name='Fence',quantity=2.5,price=400)])
+        self.assertAlmostEqual(finance(p,S)['capex'],11550)
+        p['extraCosts'][0]['quantity']=-1
+        with self.assertRaises(ValueError):
+            capex(p,S)
+
     def test_baseline_reference(self):
         cases = json.loads(Path(__file__).with_name('demo').joinpath('data.json').read_text(encoding='utf8'))
         self.assertEqual(len(cases),3)

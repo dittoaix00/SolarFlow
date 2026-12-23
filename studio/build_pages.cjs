@@ -8,11 +8,31 @@ function identity(x){
  return ['kind','pitch','tilt','azimuth','rows','cols'].map(k=>k==='kind'?x[k]:Number.isInteger(x[k])?x[k].toFixed(1):x[k]).join('_')
 }
 async function api(path,{p:target}){
+ if(target.changedCosts)return (await import('./bridge')).localApi(path,{p:target})
  const file=results.files[identity(target)]
  if(!file)throw Error('ไม่มีข้อมูลผังนี้')
  const response=await fetch('./'+file)
  if(!response.ok)throw Error('โหลดผังไม่สำเร็จ')
  return response.json()
+}
+async function applyCosts(patch){
+ const next={...p,...patch}
+ const {localApi}=await import('./bridge')
+ const updated=await localApi('/detail',{p:next})
+ const fields=['kind','tilt','pitch','azimuth','rows','cols','annual','motors','panels','shade']
+ const items=results.items.map(x=>Object.fromEntries(fields.map(k=>[k,x[k]])))
+ const ranking=await localApi('/reprice',{p:next,items,weights:q.weights,rai:updated.s.rai})
+ if(ranking.base)ranking.base.seasonal=(await localApi("/detail",{p:{...next,...param(ranking.base)}})).s.seasonal
+ const current=ranking.items.findIndex(x=>identity(x)===identity(next))
+ const previous=$('goal').value
+ p=next;data=updated;Object.assign(results,ranking)
+ choice=ranking.items[current]||null
+ $('goal').innerHTML=goalOptions(objectives,ranking.winners)
+ $('goal').value=ranking.winners[previous]===current?previous:''
+ $('goalDescription').textContent=describeGoal($('goal').value)
+ $('reset').textContent=ranking.winners.score==null?'มูลค่าสุทธิสูงสุด':'แบบสมดุล'
+ render()
+ status((ranking.winners.score==null?'ไม่มีแบบผ่านเกณฑ์การเงิน · ':'')+'ใช้ราคาใหม่แล้ว · คงผังที่ดูไว้ เลือกเป้าหมายเพื่อดูอันดับใหม่')
 }
 `+cut('function render()', "$('stop').onclick=")+cut('const table=', 'function reset()')+
 `async function start(){
@@ -20,7 +40,7 @@ async function api(path,{p:target}){
  results=await (await fetch('./results.json')).json()
  p=results.defaults;q=results.q
  $('goal').innerHTML=goalOptions(objectives,results.winners)
- $('reset').onclick=()=>{$('goal').value='score';return select(results.items[results.winners.score])}
+ $('reset').onclick=()=>{const key=results.winners.score==null?'npv':'score';$('goal').value=key;return select(results.items[results.winners[key]])}
  await $('reset').onclick()
  mode(true)
 }

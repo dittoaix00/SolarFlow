@@ -36,6 +36,20 @@ FIELDS = {
 DEFAULT = {k:v[1] for k,v in FIELDS.items()}
 
 
+def extra_cost(p):
+    rows=p.get('extraCosts',[])
+    if not isinstance(rows,list) or len(rows)>100:
+        raise ValueError('เพิ่มค่าใช้จ่ายได้ไม่เกิน 100 รายการ')
+    total=0
+    for row in rows:
+        if not isinstance(row,dict) or not isinstance(row.get('name'),str) or not 1<=len(row['name'].strip())<=80:
+            raise ValueError('ตรวจชื่อค่าใช้จ่ายเพิ่มเติม')
+        qty,unit=row.get('quantity'),row.get('price')
+        if type(qty) not in (float,int) or type(unit) not in (float,int) or not (0<qty<=1e9 and 0<=unit<=1e13 and qty*unit<=1e13):
+            raise ValueError('ตรวจจำนวนและราคาต่อหน่วย')
+        total+=qty*unit
+    return total
+
 def capex(p,s):
     motors = s.get('motors',0)
     unit = (p.get('cost',22)+p.get('panelCost',0)+p.get('mountCost',0)
@@ -46,7 +60,7 @@ def capex(p,s):
         unit += p.get('seasonalStructure',0)
     total = (s['dc']*1000*unit + motors*p.get('motorCost',10000)
              +p.get('gridCost',0)+p.get('landCost',0)+p.get('civilFixed',0)
-             +p.get('electricalCost',0))
+             +p.get('electricalCost',0)+extra_cost(p))
     return total*(1+p.get('financePct',0)/100)
 
 
@@ -144,6 +158,7 @@ def finance(p,s,detail=False):
             raise ValueError(FIELDS[k][0]+' ต้องเป็นจำนวนเต็ม')
         v[k] = int(v[k])
     v['kind']=p.get('kind')
+    v['extraCosts']=p.get('extraCosts',[])
     v['extraLabor']=v['seasonalLabor'] if v['kind']=='seasonal' else 0
     capital = capex(v,s)
     if not isfinite(capital) or capital<=0 or not isfinite(s['annual']):

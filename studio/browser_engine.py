@@ -36,6 +36,16 @@ def run(path,payload,raw):
     body=json.loads(payload)
     if path=='/config':
         return dumps(dict(defaults=opt_search.DEFAULT,fields=opt_fin.FIELDS,kinds=opt_search.KINDS))
+    if path=='/reprice':
+        # The demo grid has fixed hardware, a 365-day TMY and no budget cap.
+        p=body['p']
+        items=body['items']
+        for x in items:
+            x.update(dc=x['panels']*p['wp']/1000,motor=x['motors']*p['motorWh']*365/1000,aux=8760*p['auxKw'])
+            x.update(opt_fin.finance(dict(p,kind=x['kind']),x))
+            x.update(density=x['annual']/body['rai'],eff=x['annual']*1e6/x['capex'])
+        winners,base=opt_search.rank(items,body['weights'],p)
+        return dumps(dict(items=items,winners=winners,base=base))
     if path=='/land':
         parcels=intake.read_land(body['name'],raw)
         if len(parcels)!=1: raise ValueError('กรุณาแยกไฟล์ให้เหลือแปลงเดียว')

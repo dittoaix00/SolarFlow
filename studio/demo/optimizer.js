@@ -1,4 +1,5 @@
 import {scene} from './optScene'
+import {editCosts} from './costEditor'
 import {plan} from './optPlan'
 import {graphs} from './optGraphs'
 import {goalOptions,explainMetrics,explainFields,compareMoney,explainBudget,describeGoal,goalResult} from './guide'
@@ -110,8 +111,18 @@ $('apply').onclick=async()=>{
  }catch(e){$('issue').textContent=e.message;$('issue').scrollIntoView()}finally{$('apply').disabled=false}
 }
 
+async function applyCosts(patch){
+ const next={...p,...patch}
+ const updated=await api('/detail',{p:next})
+ const hadSearch=!!results
+ invalidate()
+ data=updated;p=next;sync();render()
+ status('ใช้ต้นทุนใหม่แล้ว'+(hadSearch?' · กด Find Optimal Layout เพื่อจัดอันดับใหม่':''))
+}
 function render(){
  const {g,s,baseline,meta}=data
+ $('editCosts').onclick=()=>editCosts(data,applyCosts,!!results?.files)
+ $('editCosts').textContent=p.changedCosts?'แก้ไขต้นทุน · ใช้ราคาที่ปรับแล้ว':'แก้ไขต้นทุน / เพิ่มรายการ'
  $('title').textContent=n(s.rai,2)+' ไร่ · '+n(g.area)+' ตร.ม.'
  document.querySelector('.badge').textContent=p.polygon?'แปลงนำเข้า':'แปลงสมมติ'
  $('info').textContent=p.wp+' Wp · '+tag(s)+' · '+(s.kind==='dual'?'ตามดวงอาทิตย์':s.kind==='eastwest'?'90° / 270°':s.motors?'แนวแกน '+((s.azimuth+180)%360)+'°':'ทิศ '+s.azimuth+'°')

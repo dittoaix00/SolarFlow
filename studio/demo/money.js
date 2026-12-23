@@ -12,6 +12,10 @@ export function capital(p,s){
  const base=count*p.wp*(p.cost+p.panelCost+p.mountCost+p.inverterCost+p.installCost)
  const tracker=count*p.wp*(s.motors?p.trackerCost:seasonal?p.seasonalStructure:0)+s.motors*p.motorCost
  const site=[['ที่ดิน',p.landCost],['ปรับพื้นที่ ถนน และงานโยธา',p.civilFixed],['สายไฟและระบบไฟฟ้า',p.electricalCost],['เชื่อมต่อระบบผู้รับซื้อ',p.gridCost]]
+ for(const item of p.extraCosts||[]){
+  const safe=item.name.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+  site.push([safe,item.quantity*item.price,num(item.quantity,6)+' × '+price(item.price)+' บาท'])
+ }
  const before=base+tracker+site.reduce((a,[,x])=>a+x,0)
  const financed=before*(1+p.financePct/100)
  const each=s.kind==='dual'?2:1
@@ -28,7 +32,7 @@ export function capital(p,s){
  row('รวมเฉพาะระบบหมุน',tracker):
  seasonal?byPanel('ค่าโครงปรับมุมเพิ่ม',p.seasonalStructure)+'<p>ใช้คนปรับตามฤดู จึงใช้มอเตอร์ 0 ตัว ค่าแรง '+baht(p.seasonalLabor)+' ต่อปีคิดเป็นค่าใช้จ่ายระหว่างใช้งาน</p>':
  row('โครงแบบคงที่ · ไม่มีมอเตอร์',0))+
- '<h3>3. ค่าใช้จ่ายอื่นทั้งโครงการ</h3>'+site.map(([k,v])=>row(k,v)).join('')+
+ '<h3>3. ค่าใช้จ่ายอื่นทั้งโครงการ</h3>'+site.filter(([,v])=>v||!p.changedCosts).map(([k,v,formula])=>row(k,v,formula)).join('')+
  row('ค่าจัดหาเงินครั้งแรก',before*p.financePct/100,num(before)+' บาท × '+num(p.financePct)+'%')+
  '<h3>4. รวมยอดทั้งแปลง</h3>'+
  row('แผงและติดตั้ง',base)+row('อุปกรณ์ปรับมุม',tracker)+row('ค่าอื่นและค่าจัดหาเงิน',financed-base-tracker)+

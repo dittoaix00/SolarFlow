@@ -1,7 +1,7 @@
-const worker=new Worker('./engine.js')
+const worker=new Worker('./engine.js?v=cost1')
 let nextId=0
 const pending=new Map()
-const state=document.getElementById('engineStatus')
+const state=document.getElementById('engineStatus')||document.createElement('span')
 worker.onmessage=({data})=>{
  if(data.loading){state.textContent='กำลังโหลดชุดคำนวณ Python และข้อมูลสาธิต… ครั้งแรกอาจใช้เวลาหลายนาที';return}
  const call=pending.get(data.id)

@@ -2,7 +2,7 @@ const base='https://cdn.jsdelivr.net/pyodide/v0.29.3/full/'
 let boot
 async function init(){
   importScripts(base+'pyodide.js')
-  const [py,archive]=await Promise.all([loadPyodide({indexURL:base}),fetch('./engine.zip').then(r=>r.arrayBuffer())])
+  const [py,archive]=await Promise.all([loadPyodide({indexURL:base}),fetch('./engine.zip?v=cost1').then(r=>r.arrayBuffer())])
   await py.loadPackage(['pandas','scipy','shapely','pyproj','h5py','requests'],{messageCallback:msg=>postMessage({loading:msg})})
   py.unpackArchive(archive,'zip')
   py.runPython('from browser_engine import run,dumps')

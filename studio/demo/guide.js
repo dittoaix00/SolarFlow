@@ -198,8 +198,16 @@ export function explainMetrics({p,s},names,weights,results,choice){
   btn.id=id;btn.className='guideIcon';btn.type='button';btn.title=title
   btn.setAttribute('aria-label',title);btn.setAttribute('aria-haspopup','dialog')
   btn.innerHTML='<svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="8.4"/><path d="M10 9v5M10 6v.3"/></svg>'
-  btn.onclick=()=>openGuide(title,content(p,s),tabs)
-  labels[i].parentElement.onclick=e=>{if(!e.target.closest('button'))btn.click()}
+  btn.onclick=()=>{
+   openGuide(title,content(p,s),tabs)
+   if(id==='capexInfo'){
+    const edit=document.createElement('button')
+    edit.className='main wide';edit.textContent='แก้ไขราคา / เพิ่มหรือลบรายการ'
+    edit.onclick=()=>{$('guide').close();$('editCosts').click()}
+    $('guideContent').prepend(edit)
+   }
+  }
+  labels[i].parentElement.onclick=e=>{if(!e.target.closest('button'))(id==='capexInfo'?$('editCosts'):btn).click()}
   labels[i].append(btn)
  })
 }

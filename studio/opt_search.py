@@ -69,7 +69,7 @@ def evaluate(p,site,detail=False):
     if detail:
         s,g=physics({**p,**site.params},site,True)
     else:
-        key=json.dumps({k:v for k,v in p.items() if k not in fin.DEFAULT or p['budget']},sort_keys=True)
+        key=json.dumps({k:v for k,v in p.items() if (k not in fin.DEFAULT and k!='extraCosts') or p['budget']},sort_keys=True)
         s=cached(key,site)
     f=fin.finance(p,s,detail)
     result={**{k:p[k] for k in KEYS},**s,**f,'density':s['annual']/s['rai'],'eff':1e6*s['annual']/f['capex']}
