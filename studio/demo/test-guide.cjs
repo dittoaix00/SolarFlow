@@ -75,7 +75,12 @@ const {chromium}=require('playwright-core'),assert=require('node:assert/strict')
  await open('revenueInfo')
  if(!live){assert.match(await title(),/13,856,718.18/);assert.match(await title(),/2.50 บาทต่อหน่วย/)}
  await close()
- await page.click('#compare');await page.click('#compareGuide');await page.waitForSelector('#guide[open]');await close()
+ await page.click('#compare');
+ assert.equal(await page.locator('a[href*="viewer.html"],#variants').count(),0)
+ const labels=await page.locator('#compareBody [data-id]').allTextContents()
+ assert(labels.includes('สมดุล')&&labels.includes('ไฟสูงสุด')&&!labels.some(t=>t.startsWith('ฐาน')))
+ await page.waitForFunction(()=>['สมดุล','ไฟสูงสุด'].every(t=>document.querySelector('#plots').textContent.includes(t)))
+ await page.click('#compareGuide');await page.waitForSelector('#guide[open]');await close()
  for(const selector of ['#compareBody [data-id] + button','#plots .guideIcon','#risk .caseMoney button','#risk .cashYear button','#lifeBill']){
   if(selector.includes('cashYear'))await page.locator('#risk summary').filter({hasText:'กระแสเงินสดรายปี'}).click()
   await page.locator(selector).first().click();await page.waitForSelector('#guide[open]')

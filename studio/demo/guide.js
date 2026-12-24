@@ -253,12 +253,7 @@ export function compareMoney({p,s},list,lookup){
    finally{b.disabled=false}
   }))
  }
- for(const heading of document.querySelectorAll('#plots .sfplot>b')){
-  const text=heading.textContent
-  if(!/ทุน|NPV|LCOE/.test(text))continue
-  const key=text.includes('LCOE')?'unit':text.includes('NPV')?'today':'bill'
-  heading.append(info('ดูที่มาตัวเลขของจุดสีส้ม',()=>showBill({p,s},'จุดสีส้มคือผังที่กำลังดู · '+text,key)))
- }
+ graphMoney({p,s})
  for(const [i,x] of [...s.risk,...s.sensitivity].entries()){
   const cell=document.querySelectorAll('#risk .caseMoney')[i]
   if(!cell)continue
@@ -308,5 +303,14 @@ export function explainFields(data,fields){
       '<p>กด “ใช้ค่า” เพื่อคำนวณผลใหม่จากทุกช่องที่แก้พร้อมกัน</p>')
    }))
   }
+ }
+}
+
+export function graphMoney({p,s}){
+ for(const heading of document.querySelectorAll('#plots .sfplot>b')){
+  const text=heading.textContent
+  if(!/ทุน|NPV|LCOE/.test(text))continue
+  const key=text.includes('LCOE')?'unit':text.includes('NPV')?'today':'bill'
+  heading.append(info('ดูที่มาตัวเลขของจุดสีส้ม',()=>showBill({p,s},'จุดสีส้มคือผังที่กำลังดู · '+text,key)))
  }
 }

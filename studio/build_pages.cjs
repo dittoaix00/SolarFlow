@@ -48,7 +48,7 @@ start().catch(e=>status(e.message,true))
 `
 const js=es.buildSync({nodePaths:process.env.NODE_PATH?[process.env.NODE_PATH]:[],stdin:{contents:frontend,resolveDir:__dirname+'/demo'},bundle:true,write:false,minify:true,legalComments:'inline'}).outputFiles[0].text
 let html=fs.readFileSync('demo/optimizer.html','utf8').split('<script>')[0]
-html=html.replace('href="/original"','href="./viewer.html"').replace('เดโมเดิม ↗','เดโม 3 แบบ ↗').replace('SolarFlow · Optimizer','SolarFlow · Demo')
+html=html.replace('SolarFlow · Optimizer','SolarFlow · Demo')
 .replace('<button id="setup">ตั้งค่า</button>','<a style="color:white;background:#105446;border-radius:8px;padding:8px;font-size:13px;text-decoration:none;white-space:nowrap" href="./live.html">นำเข้าโฉนด</a>')
 .replace('คืนค่าตั้งต้น','แบบสมดุล')
 .replace(/<div id="controls"[\s\S]*?<progress hidden><\/progress>/,'<p style="margin:12px 0;padding:9px;background:#fff2d5;border-radius:8px"><a href="./live.html"><b>คำนวณสดจากพื้นที่ของคุณ ↗</b></a><br>ผลจำลองล่วงหน้า 11,152 แบบ · เลือกเป้าหมายเพื่อเปลี่ยนผัง หรือเปิดเปรียบเทียบเพื่อดูระบบอื่น</p>')

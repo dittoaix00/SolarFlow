@@ -2,7 +2,7 @@ import {scene} from './optScene'
 import {editCosts} from './costEditor'
 import {plan} from './optPlan'
 import {graphs} from './optGraphs'
-import {goalOptions,explainMetrics,explainFields,compareMoney,explainBudget,describeGoal,goalResult} from './guide'
+import {goalOptions,explainMetrics,explainFields,graphMoney,compareMoney,explainBudget,describeGoal,goalResult} from './guide'
 const $=id=>document.getElementById(id), all=s=>[...document.querySelectorAll(s)]
 const n=(x,d=0)=>Number.isFinite(x)?x.toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:d}):'—'
 const cash=x=>n(x/1e6,2), pay=x=>x==null?'ไม่คืนทุน':n(x,2),esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;')
@@ -120,7 +120,7 @@ async function applyCosts(patch){
  status('ใช้ต้นทุนใหม่แล้ว'+(hadSearch?' · กด Find Optimal Layout เพื่อจัดอันดับใหม่':''))
 }
 function render(){
- const {g,s,baseline,meta}=data
+ const {g,s,meta}=data
  $('editCosts').onclick=()=>editCosts(data,applyCosts,!!results?.files)
  $('editCosts').textContent=p.changedCosts?'แก้ไขต้นทุน · ใช้ราคาที่ปรับแล้ว':'แก้ไขต้นทุน / เพิ่มรายการ'
  $('title').textContent=n(s.rai,2)+' ไร่ · '+n(g.area)+' ตร.ม.'
@@ -131,12 +131,6 @@ function render(){
  $('values').innerHTML=[['ไฟสุทธิปีแรก MWh',n(s.annual/1000,1)],['ลงทุน (ล้านบาท)',cash(s.capex)],['คืนทุน (ปี)',pay(s.payback)],['ผลตอบแทน IRR %',n(s.irr,2)],['NPV (ล้านบาท)',cash(s.npv)],['ต้นทุน บาท/หน่วย',n(s.lcoe,3)],['ขายไฟปีแรก (บาท)',n(s.revenue)],['สุทธิปีแรก (บาท)',n(s.cash)]].map(([l,v])=>'<div><small>'+l+'</small><b>'+v+'</b></div>').join('')
  explainMetrics(data,objectives,q.weights,results,choice)
  $('chart').innerHTML=s.monthly.map((v,i)=>'<div title="'+n(v/1000,2)+' MWh" style="height:'+Math.max(0,100*v/Math.max(...s.monthly))+'%"><span>'+(i+1)+'</span></div>').join('')
- $('variants').replaceChildren()
- for(const d of [6,7,8]){
-  const b=document.createElement('button'),x=baseline.find(a=>a.pitch===d)
-  b.disabled=!x;b.innerHTML=d+' เมตร<b>'+(x?n(x.annual/1000):'—')+'</b><small>'+(x?'MWh':'ไม่ผ่าน')+'</small>'
-  b.onclick=()=>select(x);$('variants').append(b)
- }
  $('facts').innerHTML='<p>GCR '+n(100*s.gcr,1)+'% · ใช้พื้นที่กรอบโต๊ะ '+n(s.utilization,1)+'% · เงาลดไฟ '+n(s.shade,2)+'%</p><p>'+n(s.density)+' kWh/ไร่ · '+n(s.annual/s.panels)+' kWh/แผง · '+n(s.annual/s.dc)+' kWh/kWp · '+n(s.annual/g.area,1)+' kWh/ตร.ม. · '+n(s.eff)+' kWh/ล้านบาท</p><p>ไฟก่อนหักโหลด '+n(s.gross)+' kWh · มอเตอร์ '+n(s.motor)+' · โหลดเสริม '+n(s.aux)+' kWh/ปี</p>'+
  '<p class="muted">Historical Data · '+esc(meta.source)+' '+esc(meta.radiationDb||'')+' · '+meta.lat+'°, '+meta.lon+'° · '+(p.weatherId?esc(meta.sourceYears.join(', ')):'2005–2023 / TMY')+' · '+s.interval+' นาที<br>Simulated Result · pvlib / Faiman / PVWatts DC · '+n(s.hourly.length)+' ชม. · UTC+7</p>'+
  '<p class="muted">'+[...g.warnings,...s.warnings].map(esc).join(' · ')+'</p>'
@@ -217,20 +211,19 @@ $('find').onclick=async()=>{
 }
 const table=(head,rows)=>'<div class="scroll"><table><thead><tr>'+head.split('|').map(v=>'<th>'+v+'</th>').join('')+'</tr></thead><tbody>'+rows.map(cols=>'<tr>'+cols.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
 function compare(){
- const {s,baseline}=data,items=results?.items||[],base=results?.base||baseline[0]
+ const {s}=data,items=results?.items||[],base=results?.base
  const list=[],rows=[]
  function row(name,x){
   if(!x)return
   let j=list.push({x,key:Object.keys(objectives).find(k=>objectives[k]===name)||''})-1
   rows.push(['<button data-id="'+j+'">'+name+'</button>',tag(x),x.motors?'หมุน':x.azimuth+'°',n(x.panels),n(x.annual/1000,1),cash(x.capex),cash(x.npv),n(x.lcoe,3),pay(x.payback),n(x.irr,2),x.decision?(x.decision.go?'GO':'NO-GO'):x.eligible===false?'ไม่ผ่าน':'—'])
  }
- baseline.forEach(x=>row('ฐาน '+x.pitch+' ม.',x))
+ if(!results)row('ผังที่เลือก',s)
  if(results){
   for(const [k,v] of Object.entries(objectives))row(v,items[results.winners[k]])
-  for(const k of q.kinds)row('NPV · '+kinds[k],items.filter(x=>x.kind===k).sort((a,b)=>b.npv-a.npv)[0])
  }
  $('compareBody').innerHTML='<p><b>กำลังดู '+tag(s)+'</b> · '+n(s.panels)+' แผง · '+n(s.dc,1)+' kWp · ช่องว่าง '+n(s.clearGap,3)+' ม.</p>'+
- (results?'<p>คะแนนเทียบในชุดที่ผ่านทางกายภาพ น้ำหนักไฟ / NPV / LCOE / ทุน / NPV ระมัดระวัง = '+q.weights.join(' / ')+' · เลือกแบบสมดุลและไฟคุ้มทุนเมื่อ NPV ≥ '+n(p.minNPV)+' บาท และ LCOE ≤ '+p.maxLCOE+' บาท/kWh ระบบหมุนต้องผ่านเกณฑ์ส่วนเพิ่มด้วย</p><p>ตัด '+n(results.rejected)+' แบบ · '+results.errors.map(([k,v])=>esc(k)+' ('+v+')').join(' · ')+'</p>':'<p>กด Find Optimal Layout เพื่อจัดอันดับผังและดู Pareto</p>')+
+ (results?'<p>คะแนนเทียบในชุดที่ผ่านทางกายภาพ น้ำหนักไฟ / NPV / LCOE / ทุน / NPV ระมัดระวัง = '+q.weights.join(' / ')+' · เลือกแบบสมดุลและไฟคุ้มทุนเมื่อ NPV ≥ '+n(p.minNPV)+' บาท และ LCOE ≤ '+p.maxLCOE+' บาท/kWh ระบบหมุนต้องผ่านเกณฑ์ส่วนเพิ่มด้วย</p><p>ตัด '+n(results.rejected)+' แบบ · '+results.errors.map(([k,v])=>esc(k)+' ('+v+')').join(' · ')+'</p>':'<p>กด Find Optimal Layout เพื่อเปรียบเทียบแบบสมดุล ไฟสูงสุด และเป้าหมายอื่น ๆ</p>')+
  '<p>กด ⓘ ข้างชื่อแต่ละผังเพื่อดูยอดเงินของผังนั้น · ลบ. หมายถึงล้านบาท</p>'+table('เลือกดู|ระบบ · Pitch · มุม · โต๊ะ|ทิศ|แผง|MWh|ทุน ลบ.|NPV ลบ.|บาท/หน่วย|คืนทุน ปี|IRR %|เกณฑ์',rows)
  $('compareBody').insertAdjacentHTML('afterbegin','<button id="compareGuide" class="criteriaLink">อ่านเกณฑ์การเงินและคำศัพท์ของผังนี้ ⓘ</button>')
  $('compareGuide').onclick=()=>$('criteria').click()
@@ -241,8 +234,26 @@ function compare(){
  }
  const r=choice?.decision
  if(r)$('compareBody').insertAdjacentHTML('beforeend','<p><b>'+(r.go?'GO':'NO-GO')+'</b> · '+r.reasons.join(' · ')+(base?' เทียบ '+tag(base)+' · ลงทุนเพิ่ม '+n(r.incrementalCapex)+' บาท ผลประโยชน์เพิ่ม '+n(r.incrementalBenefit)+' บาท/ปี คืนทุนส่วนเพิ่ม '+pay(r.incrementalPayback)+' ปี':'')+'</p>')
- graphs($('plots'),items.length?items:[...baseline,s],{...s,pareto:choice?.pareto},baseline)
- let gain=base?s.seasonal.map((v,i)=>v-base.seasonal[i]):null
+ const selected={...s,pareto:choice?.pareto,goalName:'ผังที่เลือก'}
+ const peers=new Map(),snapshot=data
+ for(const key of ['score','annual']){
+  const x=items[results?.winners[key]]
+  if(!x)continue
+  if(Object.entries(param(x)).every(([k,v])=>s[k]===v))selected.goalName+=' · '+objectives[key]
+  else peers.set(x,[...(peers.get(x)||[]),objectives[key]])
+ }
+ const plots=$('plots')
+ graphs(plots,items,selected)
+ const marker=plots.firstChild
+ if(peers.size)Promise.all([...peers].map(async ([x,names])=>{
+  const d=await api('/detail',{p:{...p,...param(x)}})
+  return {...d.s,goalName:names.join(' · ')}
+ })).then(series=>{
+  if(snapshot!==data||marker!==plots.firstChild)return
+  graphs(plots,items,selected,series)
+  graphMoney(snapshot)
+ }).catch(()=>{if(marker===plots.firstChild)plots.prepend('โหลดกราฟเปรียบเทียบไม่สำเร็จ แสดงเฉพาะผังที่เลือก')})
+ let gain=base?.seasonal?s.seasonal.map((v,i)=>v-base.seasonal[i]):null
  const scenarios=arr=>table('สมมติฐาน|MWh|ทุน ลบ.|NPV ลบ.|บาท/หน่วย|IRR %|คืนทุน ปี',arr.map(x=>['<span class="caseMoney">'+x.name.replace('Downside','กรณีแย่').replace('Conservative','ระมัดระวัง').replace('Base','กรณีฐาน').replace('Optimistic','กรณีดี').replace('O&M','อัตราค่าดูแล').replace('CAPEX','เงินลงทุน').replace('OPEX','ค่าดูแล')+'</span>',n(x.annual/1000),cash(x.capex),cash(x.npv),n(x.lcoe,3),n(x.irr,2),pay(x.payback)]))
  $('risk').innerHTML='<hr><h2>ฤดูและการสูญเสีย</h2><p>เทียบ '+(base?tag(base):'ไม่มีฐาน')+' · ผลต่างรวมผลของจำนวนแผงและการจัดวาง</p>'+
  table('ฤดู|ไฟสุทธิ kWh|เงาลดไฟ kWh|ต่างจากฐาน kWh',['ร้อน','ฝน','หนาว'].map((k,i)=>[k,n(s.seasonal[i]),n(s.seasonalShade[i]),n(gain?.[i])]))+

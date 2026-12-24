@@ -49,8 +49,7 @@ src=src.replace("fetch('/search'", "localSearch('/search'")
 .replace("status('คำนวณผังและผลผลิต…')", "status('คำนวณผังและผลผลิต…');$('sourceNote').textContent=p.polygon&&!p.weatherId?'ใช้สภาพอากาศตัวอย่าง 14°N 101°E · ห้ามใช้ตัดสินใจลงทุน':''")
 const js=es.buildSync({stdin:{contents:src,resolveDir:__dirname+'/demo'},bundle:true,write:false,minify:true,legalComments:'inline'}).outputFiles[0].text
 const html=read('demo/optimizer.html').split('<script>')[0]
-.replace('href="/original" target="_blank">เดโมเดิม ↗','href="./">กลับเดโม')
-.replace('<button id="setup">','<button id="import" class="main">นำเข้าโฉนด</button><button id="setup">')
+.replace('<button id="setup">','<a class="desktop" href="./">กลับเดโม</a><button id="import" class="main">นำเข้าโฉนด</button><button id="setup">')
 .replace(/<button id="(import|setup|reset|find|bounds)"/g,'<button disabled id="$1"')
 .replace('<aside>','<aside><p id="engineStatus" role="status">เตรียมตัวคำนวณบนอุปกรณ์นี้…</p><p id="sourceNote"></p>')
 .replace('<div id="resultPanel">','<div id="resultPanel" hidden>')

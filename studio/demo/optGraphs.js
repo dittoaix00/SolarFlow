@@ -75,7 +75,7 @@ export function graphs(el,items,selected,base=[]){
   function trend(k,title,names){
     const sets=compare.map((r,i)=>({
       color:colors[i],joined:true,active:!i,
-      name:i?'ฐาน '+fixed(r.pitch)+' ม.':'ผังที่เลือก',
+      name:r.goalName||'ผังที่เลือก',
       data:series(k,r).map((v,j)=>({x:j+1,y:finite(v)?v/1000:null,label:k==='hourly'?(j+':00'):names[j]}))
     })).filter(s=>s.data.length).reverse()
     const key=sets.map(s=>'<span style="color:'+s.color+'">● '+s.name+'</span>').reverse().join('　')
