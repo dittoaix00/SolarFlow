@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="th">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SolarFlow V2 · แปลงตัวอย่าง</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7f3;color:#183932;font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}header,.bar,.tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{padding:14px 3vw;background:white;border-bottom:1px solid #dae3da}header b{font-size:23px;letter-spacing:-1px}header svg{width:34px}header span{background:#fff1cd;padding:4px 9px;border-radius:8px;font-size:13px}.push{margin-left:auto}button,a,input,select{font:inherit;color:#105747;min-width:0}button,a,input,select{padding:8px 13px;border:1px solid #ceded5;background:white;border-radius:10px;text-decoration:none}button,a,summary,select{cursor:pointer;font-weight:600}button:hover,a:hover{border-color:#12725c;background:#edf7f1}button.main{background:#105747;color:#fff}button.main:hover{background:#14725c}main{max-width:1540px;padding:18px 2.6vw;margin:auto}.grid{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(350px,1fr);gap:18px}.box,dialog{border:1px solid #dce6de;background:#fff;border-radius:16px;overflow:hidden}.pad,aside{padding:18px}.bar{justify-content:space-between}h1,h2,p{margin:0}h1{font-size:21px}h2{font-size:18px}small,.hint{display:block;font-size:13px;color:#526d62}.map{display:block;width:100%;border:0;border-radius:0;padding:0;background:#e9eee7;aspect-ratio:896/525}.map img{width:100%;display:block;cursor:zoom-in}select{width:100%;margin:6px 0;background:#f0f7f2}label{display:block}input[type=checkbox]{accent-color:#105747;width:18px;height:18px;vertical-align:middle}.numbers{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px 0}.numbers b{font-size:clamp(19px,2vw,28px);letter-spacing:-.5px;color:#105747}.strip{padding:12px;background:#edf5f0;border-radius:10px;font-size:14px;margin:12px 0}.tools>*{flex:auto}.tab{margin-top:18px}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:14px}td,th{padding:9px;text-align:right;border-bottom:1px solid #e4ece6}td:first-child,th:first-child{text-align:left}th{background:#f2f6f3;color:#526d62;font-weight:500}td button{border:0;padding:3px;background:transparent}tr.on{background:#dbf2e6}dialog{padding:0;color:inherit;width:min(780px,96vw);max-height:92dvh;overflow:auto}dialog::backdrop{background:#112b25a3}dialog .bar{position:sticky;top:0;background:#fff;z-index:2;border-bottom:1px solid #e1e9e4;padding:12px 16px}.line{display:grid;grid-template-columns:1.7fr 1fr 1fr 1.2fr auto;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid #e1ebe5;font-size:14px}.line input{width:100%;padding:7px;font-size:16px}.line strong{text-align:right}.del{color:#943428}.custom{display:grid;gap:5px}.footer{position:sticky;bottom:0;background:#edf5f0;padding:12px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}.footer strong{font-size:19px}summary{color:#105747}details{padding:12px 0}#large{width:min(1240px,97vw)}#large img{width:100%;min-width:800px;display:block}footer{font-size:13px;color:#526d62;padding:16px 0}footer a{border:0;background:none;padding:0;text-decoration:underline}#err{color:#92301f}#total{font-weight:700;font-size:25px}#planText{margin-top:6px}#prices{margin:12px 0}.badge{color:#125944;font-weight:600;font-size:14px}
+@media(max-width:880px){.grid{grid-template-columns:1fr}aside,.pad{padding:13px}.numbers{grid-template-columns:repeat(4,1fr)}header{gap:6px}header b{font-size:20px}header a,header button{font-size:14px;padding:6px 9px}}
+@media(max-width:610px){.numbers{grid-template-columns:1fr 1fr}.line{grid-template-columns:1fr 1.15fr auto;gap:6px}.line>:first-child{grid-column:1/-1}.line strong{grid-column:1/3;text-align:left}.line .del{grid-row:2;grid-column:3}header span{display:none}h1{font-size:18px}.grid{gap:10px}main{padding-top:10px}header svg{width:27px}.tools button{padding:8px;font-size:14px}#total{font-size:22px}.footer strong{font-size:16px}}
+</style>
+<header><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#efb048" d="M4 19a16 16 0 0 1 30-9Z"/><path fill="#105747" d="M3 23l34-10v7L3 30zm5 9 29-9v7l-19 6z"/></svg><b>SolarFlow V2</b><span>แปลงตัวอย่าง</span><a class="push" href="live.html">ไป V1</a><button class="main" id="compare">เปรียบเทียบ</button></header>
+<main>
+<div class="grid">
+<section class="box">
+<div class="pad bar"><h1 id="goalName"></h1><small>ผัง 2D · แตะภาพเพื่อขยาย</small></div>
+<button class="map" id="zoom" aria-label="ขยายภาพผัง"><img id="plan" alt="กำลังโหลดภาพผังจาก V2"></button>
+<div class="pad"><b id="planInfo"></b><p id="planText"></p><small>เส้นชั้นความสูงเป็นเมตร · สีส้มเป็นส่วนที่ใช้ค่าประมาณ · ภาพบันทึกจาก SolarFlow V2</small>
+<div class="strip" id="shade"></div><small>ระยะหลบเงาเป็นผลทดสอบช่วง 09:00–15:00 น. ของเดโมนี้ ระยะ Pitch วัดจากจุดเดียวกันของแถวหนึ่งถึงแถวถัดไป</small></div>
+</section>
+<aside class="box"><div class="badge">34.08 ไร่ · 54,524 ตร.ม.</div>
+<label for="goal">เป้าหมายการออกแบบ · 11 แบบ</label><select id="goal"></select>
+<p class="hint" id="explain"></p>
+<label style="margin-top:10px"><input type="checkbox" id="none"> ไม่เอาถนนภายใน</label>
+<small id="sample"></small><div class="numbers" id="numbers"></div>
+<small>เงินลงทุนรวมตามราคาที่ตั้งไว้</small><div id="total"></div>
+<div class="tools" id="prices"><button id="view">แจกแจงต้นทุน</button><button class="main" id="edit">แก้ราคา / เพิ่ม–ลบรายการ</button></div>
+<div class="strip" id="road"></div>
+<p id="finance" class="hint"></p>
+<details><summary>สเปกอุปกรณ์ตามผัง</summary><div id="equipment"></div></details>
+<small>เดโมใช้ผลที่คำนวณไว้ล่วงหน้า แก้ราคาแล้วเงินลงทุนทุกผังจะเปลี่ยนตาม โดยคงผังและการจัดอันดับเดิมไว้</small></aside></div>
+<section class="box tab" id="all"><div class="pad bar"><h2>เทียบทั้ง 11 เป้าหมาย</h2><small>กดชื่อเป้าหมายเพื่อดูผัง · บางเป้าหมายได้ผังเดียวกัน</small></div><div class="scroll"><table><thead><tr><th>เป้าหมาย</th><th>ถนน</th><th>Pitch (ม.)</th><th>แผง</th><th>MWh/ปี</th><th>เงาลดไฟ</th><th>เงินลงทุน (บาท)</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<footer>Feasibility · แปลงสมมติและอากาศตัวอย่าง ใช้ระดับดิน GEM-15 v1.1 กริด 15 ม. ร่วมกับค่าประมาณในพื้นที่ข้อมูลขาด ต้องสำรวจและขอราคาจริงก่อนออกแบบก่อสร้าง<br>This dataset is produced by Google · <a href="https://developers.google.com/earth-engine/datasets/catalog/projects_climate-and-sustainability_assets_gem-15_v1_1">GEM-15</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · ภาพและผลคำนวณดัดแปลงเพื่อสาธิต</footer>
+</main>
+<dialog id="large"><div class="bar"><b>แปลงตัวอย่าง · เลื่อนดูภาพได้</b><button onclick="this.closest('dialog').close()">ปิด</button></div><img id="big" alt="ผังขยาย"></dialog>
+<dialog id="cost"><form id="form"><div class="bar"><h2 id="costTitle"></h2><button type="button" id="cancel">ปิด</button></div><div class="pad">
+<p id="spec"></p><small>ราคาเริ่มต้น 22 บาท/Wp เฉลี่ย 13,200 บาท/แผง รวมระบบและติดตั้งแล้ว หากแยกราคาทั้งหมดให้ลบราคาเหมาก่อนเพื่อเลี่ยงการคิดซ้ำ</small>
+<div id="lines"></div><div class="tools" id="actions"><button type="button" id="add">＋ เพิ่มรายการ</button><button type="button" id="restore">คืนราคาตั้งต้น</button></div>
+<div id="equipmentCost"></div><small>รายการเพิ่มเองมีจำนวนเท่ากันทุกผัง ราคาที่บันทึกใช้ทั้งสองโหมดจนกว่าจะรีเฟรช</small><p id="err" role="alert"></p></div>
+<div class="footer"><strong id="preview"></strong><button class="main" id="save">บันทึกและคำนวณ</button></div></form></dialog>
+<script>
+const $=id=>document.getElementById(id),fmt=(v,d=2)=>v.toLocaleString('en-US',{maximumFractionDigits:d}),money=v=>fmt(v)+' บาท'
+const goals=[
+['สมดุล',0,'พิจารณาพลังงาน เงินลงทุน ต้นทุนไฟ และผลตอบแทนร่วมกัน'],
+['ไฟสูงสุดที่ผ่านเกณฑ์การเงิน',1,'เลือกผังที่ให้ไฟมากที่สุดในกลุ่มที่ผ่านเกณฑ์การเงิน'],
+['ไฟสูงสุด',1,'ผลิตไฟสุทธิปีแรกมากที่สุด หลังหักความสูญเสียจากเงาแล้ว'],
+['ไฟต่อไร่สูงสุด',1,'ผลิตไฟสุทธิต่อพื้นที่หนึ่งไร่มากที่สุด'],
+['ไฟต่อบาทสูงสุด',2,'ผลิตไฟสุทธิปีแรกต่อเงินลงทุนได้มากที่สุด'],
+['ลงทุนต่ำสุด',3,'ใช้เงินลงทุนน้อยที่สุดในชุดผังที่ผ่านข้อจำกัดทางกายภาพ'],
+['NPV สูงสุด',0,'มูลค่าปัจจุบันสุทธิของโครงการสูงที่สุด'],
+['IRR สูงสุด',2,'อัตราผลตอบแทนภายในสูงที่สุด'],
+['LCOE ต่ำสุด',2,'ต้นทุนเฉลี่ยของไฟหนึ่งหน่วยตลอดโครงการต่ำที่สุด'],
+['คืนทุนเร็วสุด',2,'ใช้เวลาคืนเงินลงทุนสั้นที่สุด'],
+['NPV กรณีระมัดระวังสูงสุด',0,'มูลค่าปัจจุบันสุทธิสูงที่สุดเมื่อใช้สมมติฐานระมัดระวัง']]
+const plans=[
+[11032,6,1.22,10457.6,.86,11.9,5329.2,5576,117.57,1.493,6.17,15.35,14,33,160.465,3,105711.25,5728.81],
+[12328,5.4,1.20,11022.8,3.14,12.2,5059.4,5488,112.90,1.583,6.59,14.25,23,24,246.56,3,69932.62,4164.04],
+[7384,9,4.22,7052,.12,11.9,5329.2,5576,80.08,1.483,6.13,15.48,26,15,236.288,2,39287.62,2516.54],
+[4128,9,2.4,4778.8,.21,12.7,3393.7,2928,37.21,1.803,6.92,12.60,24,8,247.68,1,25429.5,1682.79],
+[11280,6,1.22,10692.7,.86,11.8,5512.7,5768,120.47,1.491,6.16,15.38,24,22,246.109,3,60811.48,3802.25],
+[12576,5.4,1.20,11243.8,3.14,12.2,5155.3,5592,115.41,1.581,6.58,14.27,24,25,241.459,3,69213.87,4421.84],
+[7240,9,4.22,6914.7,.12,13.6,4531,4740,78.77,1.480,6.11,15.53,20,16,217.2,2,51049.2,2573.54],
+[5072,8.9,2.30,5871.3,.22,12.7,4144.8,3576,48.05,1.767,6.76,12.99,16,14,173.897,2,42705.42,2373.04]
+].map(([n,pitch,gap,energy,loss,clear,free,freeN,npv,lcoe,pay,irr,string,inv,kw,trans,dc,ac],id)=>{
+ const dual=id%4===3,area=id>=4?0:dual?7568.84682:995.6802390857
+ return {id,n,pitch,gap,energy,loss,clear,free,freeN,npv,lcoe,pay,irr,string,inv,kw,trans,dc,ac,area,dual,
+ motor:dual?n/4:0,road:!area?'ไม่มีถนนภายใน':dual?'รอบแปลง':'กลางแปลง',cols:id===6?10:4,
+ system:dual?'ติดตามแสงสองแกน':id%4===1?'คงที่ · ทิศใต้ 29°':'ปรับตามฤดู · ร้อน 5° ฝน 10° หนาว 25°'}
+})
+const defaults=()=>({base:13200,tracker:1800,motor:10000,road:210,extra:[]})
+let prices=defaults(),draft,editing,images=[]
+const plan=(idx=+$('goal').value)=>plans[goals[idx][1]+($('none').checked?4:0)]
+const items=(p,v)=>[
+ ['base','ระบบพร้อมติดตั้ง','600 Wp · 1.134 × 2.4 ม.',p.n,'แผง'],
+ ['road','ถนนหินคลุก','กว้าง 6 ม. · หนา 20 ซม.',p.area,'ตร.ม.'],
+ ['tracker','โครงหมุน','ระบบสองแกน',p.dual?p.n:0,'แผง'],
+ ['motor','มอเตอร์','สองตัวต่อกลุ่ม',p.motor,'ตัว']
+].filter(([k,,,q])=>q&&v[k]!=null)
+function sum(p,v){return items(p,v).reduce((s,[k,,,q])=>s+q*v[k],0)+v.extra.reduce((s,x)=>s+x.qty*x.rate,0)}
+function draw(){
+ const p=plan(),g=goals[+$('goal').value]
+ $('goalName').textContent=g[0];$('explain').textContent=g[2]
+ $('sample').textContent=p.area?'ผ่าน 41,296 จาก 55,760 ผัง · เทียบถนน 5 แนว':'ผ่าน 8,269 จาก 11,152 ผัง'
+ if(images[p.id])$('plan').src='data:image/jpeg;base64,'+images[p.id]
+ $('planInfo').textContent=p.system+' · '+p.road
+ $('planText').textContent='Pitch '+p.pitch+' ม. · ช่องว่าง '+p.gap.toFixed(2)+' ม. · โต๊ะ 2 × '+p.cols+' แผง'
+ $('shade').innerHTML='เงาระหว่างแถวลดไฟ <b>'+p.loss+'%</b> ที่ระยะนี้<br>หากเน้นหลบเงา ใช้ Pitch <b>'+p.clear+' ม.</b> เหลือ '+fmt(p.freeN)+' แผง ผลิตได้ '+fmt(p.free)+' MWh/ปี'
+ $('numbers').innerHTML=[['ไฟสุทธิ MWh/ปี',fmt(p.energy)],['กำลังติดตั้ง MWp',fmt(p.n*.0006,4)],['แผงขนาด 600 Wp',fmt(p.n)],['ระยะแถว (ม.)',p.pitch]].map(([l,v])=>'<div><small>'+l+'</small><b>'+v+'</b></div>').join('')
+ $('total').textContent=money(sum(p,prices))
+ $('road').textContent=p.area?'ถนน'+p.road+' · '+fmt(p.area)+' ตร.ม. × '+fmt(prices.road||0)+' บาท/ตร.ม. ≈ '+money(p.area*(prices.road||0))+' · ชันสุด '+(p.dual?'30.3':'24.5')+'% ควรตรวจแนวถนนจริง':'ไม่มีถนนภายใน · ค่าถนน 0 บาท'
+ $('finance').textContent=(p.dual?'ระบบหมุนไม่ผ่านเกณฑ์ลงทุนส่วนเพิ่ม · ':'')+(JSON.stringify(prices)===JSON.stringify(defaults())?'ราคาตั้งต้น · คืนทุน '+p.pay+' ปี · IRR '+p.irr+'% · NPV '+p.npv+' ล้านบาท · LCOE '+p.lcoe+' บาท/หน่วย':'ปรับราคาแล้ว · แสดงเฉพาะเงินลงทุนใหม่ ยังไม่ได้คำนวณผลตอบแทนใหม่')
+ $('equipment').innerHTML='โต๊ะ '+fmt(p.n/(2*p.cols))+' ชุด · '+fmt(p.n/p.string)+' สตริง × '+p.string+' แผง<br>อินเวอร์เตอร์ '+p.inv+' เครื่อง × '+p.kw+' kW<br>หม้อแปลง '+p.trans+' เครื่อง × 2,500 kVA<br>สาย DC 6 ตร.มม. '+fmt(p.dc)+' ม.<br>สาย AC 120 ตร.มม. 800 V '+fmt(p.ac)+' ม.<small>ปริมาณประมาณจากผัง ยังไม่มีราคาแยกต่อเครื่องหรือต่อเมตร</small>'
+ $('rows').innerHTML=goals.map(([name],i)=>{const x=plan(i);return '<tr class="'+(i===+$('goal').value?'on':'')+'"><td><button data-goal="'+i+'">'+name+'</button></td>'+[x.road,x.pitch,fmt(x.n),fmt(x.energy),x.loss+'%',fmt(sum(x,prices))].map(t=>'<td>'+t+'</td>').join('')+'</tr>'}).join('')
+}
+function preview(){
+ $('preview').textContent='รวม '+money(sum(plan(),draft))
+ $('err').textContent=''
+}
+function lines(){
+ const p=plan(),box=$('lines');box.replaceChildren()
+ $('spec').textContent=fmt(p.n)+' แผง · '+p.system
+ $('equipmentCost').innerHTML='<h3>อุปกรณ์ตามผัง</h3>'+$('equipment').innerHTML
+ $('costTitle').textContent=editing?'แก้ไขต้นทุน':'แจกแจงต้นทุน'
+ $('save').textContent=editing?'บันทึกและคำนวณ':'แก้ราคา / เพิ่ม–ลบรายการ'
+ $('actions').style.display=editing?'flex':'none'
+ function append(tag,parent,text,cls=''){
+  const el=document.createElement(tag);el.textContent=text;el.className=cls;parent.append(el);return el
+ }
+ function line(obj,k,name,spec,qty,unit,idx){
+  const r=append('div',box,'','line'),info=append('div',r,'','custom'),extra=idx!==undefined
+  const q=append('div',r,''),price=append('div',r,''),amt=append('strong',r,'')
+  function update(){amt.textContent=money((extra?obj.qty:qty)*obj[k]);preview()}
+  function field(parent,label,key,numeric=false){
+   const l=append('label',parent,label),input=append('input',l,'')
+   input.type=numeric?'number':'text';input.required=key!=='spec';input.maxLength=90
+   if(numeric){input.min=key==='qty'?'0.000001':'0';input.step='any';input.max='10000000000'}
+   input.value=obj[key];input.oninput=()=>{obj[key]=numeric?+input.value:input.value;update()}
+  }
+  if(extra&&editing){field(info,'ชื่อรายการ','name');field(info,'สเปก','spec');field(info,'หน่วย','unit');field(q,'จำนวน','qty',true)}
+  else{append('b',info,name);append('small',info,spec);q.textContent=fmt(qty,6)+' '+unit}
+  if(editing)field(price,extra?'บาท/หน่วย':'บาท/'+unit,k,true)
+  else price.textContent=fmt(obj[k],6)+' บาท/'+unit
+  update()
+  if(editing){const del=append('button',r,'ลบ','del');del.type='button';del.onclick=()=>{if(extra)draft.extra.splice(idx,1);else draft[k]=null;lines()}}
+ }
+ items(p,draft).forEach(([k,...rest])=>line(draft,k,...rest))
+ draft.extra.forEach((x,i)=>line(x,'rate',x.name,x.spec,x.qty,x.unit,i))
+ if(editing)for(const [k,n] of items(p,defaults()))if(draft[k]==null){
+  const b=append('button',box,'＋ '+n);b.type='button';b.onclick=()=>{draft[k]=defaults()[k];lines()}
+ }
+ preview()
+}
+function openCost(edit){editing=edit;draft=structuredClone(prices);lines();$('cost').showModal();$('cost').scrollTop=0}
+$('form').onsubmit=e=>{
+ e.preventDefault()
+ if(!editing){editing=true;lines();$('cost').scrollTop=0;return}
+ if(draft.extra.some(x=>!x.name.trim()||!x.unit.trim())){$('err').textContent='กรอกชื่อและหน่วยของรายการด้วยค่ะ';return}
+ prices=draft;draw();$('cost').close()
+}
+$('add').onclick=()=>{draft.extra.push({name:'',spec:'',qty:1,unit:'ชุด',rate:0});lines();const input=$('lines').querySelector('.line:last-of-type input');input?.focus()}
+$('restore').onclick=()=>{draft=defaults();lines()}
+$('cancel').onclick=()=>$('cost').close()
+$('view').onclick=()=>openCost(false);$('edit').onclick=()=>openCost(true)
+$('compare').onclick=()=>$('all').scrollIntoView({behavior:'smooth'})
+$('zoom').onclick=()=>{if(!images.length)return;$('big').src=$('plan').src;$('large').showModal()}
+goals.forEach(([name],i)=>$('goal').add(new Option(name,i)))
+$('goal').value='2';$('goal').onchange=$('none').onchange=draw
+$('rows').onclick=e=>{if(e.target.dataset.goal!=null){$('goal').value=e.target.dataset.goal;draw();scrollTo({top:0,behavior:'smooth'})}}
+draw()
+fetch('v2-plans.json').then(r=>r.json()).then(arr=>{if(arr.length!==8)throw Error();images=arr;draw()}).catch(()=>{$('plan').alt='โหลดภาพไม่ได้ กรุณารีเฟรชอีกครั้ง'})
+</script></html>
